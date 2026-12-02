@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import params from "../params.json";
 import type { Params } from "../types";
-import { matchPlan, completion, dailyDone, hyroxFitness, type Activity, type PlanItem, type HyroxParams } from "../hyrox";
+import { matchPlan, applyMoves, completion, dailyDone, hyroxFitness, type Activity, type PlanItem, type HyroxParams } from "../hyrox";
 import { runEngine } from "../index";
 import can from "../../hyrox/can.json";
 import efe from "../../hyrox/efe.json";
@@ -86,4 +86,17 @@ test("engine runs with no device data (Efe before his first sync)", () => {
   const d = runEngine({ sessions: [], nights: [], hrMax: (params as Params).hrmax_default, tz: TZ, today: "2026-12-02", params: params as Params });
   assert.equal(d.sessions.length, 0);
   assert.equal(d.capacities.engine.fitIndex, 0);
+});
+
+test("moves: an item matched on its new day, keeps its id and remembers the plan date", () => {
+  const plan = applyMoves([item("a", "2026-12-08", "run"), item("b", "2026-12-09", "strength")], { a: "2026-12-10", b: "2026-12-09" });
+  assert.deepEqual([plan[0].date, plan[0].movedFrom, plan[0].id], ["2026-12-10", "2026-12-08", "a"]);
+  assert.equal(plan[1].movedFrom, undefined); // moved to its own date = not moved
+  const { items } = matchPlan(plan, [act("2026-12-10T07:00:00Z", "running")], {}, "2026-12-11", TZ, HP);
+  assert.equal(items[0].status, "done");
+});
+
+test("sessions together share a date in both plans", () => {
+  const duo = (p: PlanItem[]) => p.filter((i) => i.duo).map((i) => `${i.date} ${i.title}`);
+  assert.deepEqual(duo(can as PlanItem[]), duo(efe as PlanItem[]));
 });

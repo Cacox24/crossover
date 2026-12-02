@@ -272,3 +272,18 @@ squats + push-ups on the main screen.
 - UI: Can / Efe toggle, Daily button, Hyrox page (week of both plans, built by, daily, together, plan by phase).
 
 **What I changed and why:** _(to fill in)_
+
+## 2026-12-02 17:30 Joint sessions, drag and drop, Can's taper
+
+**Asked (Efe):** pick one date for each session we do together, let us move sessions by drag and drop, fix the
+weekdays in Can's taper, and push.
+
+**Produced:**
+- One date per joint session, identical in both plans: Sat 5 Dec, Sun 10 Jan, Sat 16 Jan (full race sim), Sat 23 Jan,
+  Sun 31 Jan, Thu 4 Feb. What moved in each plan is listed in `hyrox/README.md`. Test: the duo lists must match.
+- Can's taper with corrected weekdays (Mon 1, Tue 2, Wed 3 Feb) in `hyrox/README.md`; the dates in `can.json` were already right.
+- Drag and drop in the Hyrox week: mouse/pen after 6 px, touch after a 350 ms hold. Only within your own column;
+  hovering a week arrow turns the week; a joint session moves for both. Moves live in the shared state
+  (`api/state.ts`, type `move`), `applyMoves` in `engine/hyrox.ts` (+ test). Moved items show where they came from.
+
+**What I changed and why:** _(to fill in)_

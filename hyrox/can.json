@@ -41,7 +41,7 @@
  {
   "id": "can-2026-12-05",
   "date": "2026-12-05",
-  "title": "Doubles with Efe",
+  "title": "Doubles session",
   "kind": "hyrox",
   "phase": "Base",
   "detail": "4 × (1 km run + 1 station), swap halfway through each station like race day",
@@ -318,10 +318,11 @@
  {
   "id": "can-2027-01-10",
   "date": "2027-01-10",
-  "title": "Football or rest",
-  "kind": "football",
+  "title": "Partner session",
+  "kind": "hyrox",
   "phase": "Run block",
-  "optional": true
+  "duo": true,
+  "detail": "3 rounds of 1 km run together + wall balls 30 split in sets of 10 + lunges 40 m split 20/20. Practise switching fast"
  },
  {
   "id": "can-2027-01-11",
@@ -362,10 +363,11 @@
  {
   "id": "can-2027-01-16",
   "date": "2027-01-16",
-  "title": "Half race sim with Efe",
+  "title": "Full race sim",
   "kind": "hyrox",
   "phase": "Hyrox build",
-  "duo": true
+  "duo": true,
+  "detail": "All 8 × 1 km + all 8 stations at race weights, doubles split. Time every run and station to set pacing and swap strategy"
  },
  {
   "id": "can-2027-01-17",
@@ -414,10 +416,10 @@
  {
   "id": "can-2027-01-23",
   "date": "2027-01-23",
-  "title": "Full race sim with Efe",
+  "title": "Partner session",
   "kind": "hyrox",
   "phase": "Hyrox build",
-  "detail": "All 8 runs and 8 stations. Set pacing and swap strategy",
+  "detail": "Real kit: practise planned splits and changeovers on every station (swap every 10–15 wall balls / 20 m of sled). 4 rounds of 1 km + 2 stations",
   "duo": true
  },
  {
@@ -477,9 +479,11 @@
  {
   "id": "can-2027-01-31",
   "date": "2027-01-31",
-  "title": "Easy run",
-  "kind": "run",
-  "phase": "Hyrox build"
+  "title": "Partner session (light)",
+  "kind": "hyrox",
+  "phase": "Hyrox build",
+  "duo": true,
+  "detail": "30 min: 2 rounds of 1 km + transitions practice. Agree the final split plan"
  },
  {
   "id": "can-2027-02-01",

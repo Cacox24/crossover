@@ -1,14 +1,17 @@
 // Vercel function for the ticks people make by hand: daily squats + push-ups, and Hyrox plan items
 // done (or not done) without a matching device session. Shared by both of us, so it lives in the repo:
 // state.json on the `state` branch (Vercel ignores that branch, see vercel.json), written via the GitHub API.
-// GET  → the whole state.  POST { person, type: "daily" | "plan", key, value: true | false | null } → apply one tick.
+// GET  → the whole state.  POST { person, type, key, value } → apply one change:
+//   daily: key = day, value true | false | null.  plan: key = item id, value true | false | null.
+//   move:  key = item id, value = new date "YYYY-MM-DD" | null (back to the plan's date).
 // Env: GH_TOKEN (fine-grained, this repo only: Actions read/write + Contents read/write), GH_REPO = "Cacox24/crossover".
 type Person = "can" | "efe";
-export interface TickState { daily: Record<Person, Record<string, boolean>>; plan: Record<Person, Record<string, boolean>> }
+export interface TickState { daily: Record<Person, Record<string, boolean>>; plan: Record<Person, Record<string, boolean>>; moves: Record<Person, Record<string, string>> }
+export type TickType = "daily" | "plan" | "move";
 
 const BRANCH = process.env.STATE_BRANCH || "state";
 const PATH = "state.json";
-const empty = (): TickState => ({ daily: { can: {}, efe: {} }, plan: { can: {}, efe: {} } });
+const empty = (): TickState => ({ daily: { can: {}, efe: {} }, plan: { can: {}, efe: {} }, moves: { can: {}, efe: {} } });
 
 async function gh(path: string, init: RequestInit = {}) {
   return fetch(`https://api.github.com/repos/${process.env.GH_REPO}${path}`, {
@@ -23,7 +26,7 @@ async function read(): Promise<{ state: TickState; sha?: string } | null> {
   if (!r.ok) return null;
   const j = await r.json();
   const state = { ...empty(), ...JSON.parse(Buffer.from(j.content, "base64").toString("utf8")) } as TickState;
-  for (const k of ["daily", "plan"] as const) state[k] = { ...empty()[k], ...state[k] };
+  for (const k of ["daily", "plan", "moves"] as const) (state as any)[k] = { ...empty()[k], ...state[k] };
   return { state, sha: j.sha };
 }
 
@@ -37,9 +40,11 @@ async function ensureBranch() {
   return r.ok || r.status === 422;
 }
 
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const valid = (b: any) =>
-  b && (b.person === "can" || b.person === "efe") && (b.type === "daily" || b.type === "plan") &&
-  typeof b.key === "string" && /^[\w:-]{1,40}$/.test(b.key) && (b.value === true || b.value === false || b.value === null);
+  b && (b.person === "can" || b.person === "efe") && (b.type === "daily" || b.type === "plan" || b.type === "move") &&
+  typeof b.key === "string" && /^[\w:-]{1,40}$/.test(b.key) &&
+  (b.value === null || (b.type === "move" ? typeof b.value === "string" && DATE.test(b.value) : typeof b.value === "boolean"));
 
 export default async function handler(req: { method?: string; body?: any }, res: { status: (n: number) => { json: (b: unknown) => void } }) {
   if (!process.env.GH_TOKEN || !process.env.GH_REPO) return res.status(503).json({ error: "not_configured" });
@@ -56,7 +61,7 @@ export default async function handler(req: { method?: string; body?: any }, res:
   for (let attempt = 0; attempt < 4; attempt++) {
     const s = await read();
     if (!s) return res.status(502).json({ error: "read_failed" });
-    const bucket = s.state[b.type as "daily" | "plan"][b.person as Person];
+    const bucket = (s.state[b.type === "move" ? "moves" : (b.type as "daily" | "plan")] as Record<Person, Record<string, unknown>>)[b.person as Person];
     if (b.value === null) delete bucket[b.key]; else bucket[b.key] = b.value;
     const w = await gh(`/contents/${PATH}`, {
       method: "PUT",

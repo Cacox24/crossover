@@ -1,7 +1,7 @@
 // Hyrox page data: both plans matched against each person's synced activities and hand ticks.
 import { useMemo } from "react";
 import params from "../../engine/params.json";
-import { matchPlan, completion, dailyDone, type Activity, type PlanItem, type HyroxParams } from "../../engine/hyrox";
+import { matchPlan, applyMoves, completion, dailyDone, type Activity, type PlanItem, type HyroxParams } from "../../engine/hyrox";
 import { dayKey } from "../../engine/time";
 import type { DataJson } from "../../engine/index";
 import { PEOPLE, type PersonId } from "../../people";
@@ -35,11 +35,11 @@ export function useHyrox() {
     const out = {} as Record<PersonId, ReturnType<typeof matchPlan> & { done: ReturnType<typeof completion>; acts: Activity[] }>;
     for (const p of PEOPLE) {
       const acts = activitiesOf(all[p.id]);
-      const m = matchPlan(PLANS[p.id], acts, state.plan[p.id] ?? {}, today, TZ, HP);
+      const m = matchPlan(applyMoves(PLANS[p.id], state.moves?.[p.id]), acts, state.plan[p.id] ?? {}, today, TZ, HP);
       out[p.id] = { ...m, done: completion(m.items, today), acts };
     }
     return { today, people: out };
-  }, [all, state.plan, today]);
+  }, [all, state.plan, state.moves, today]);
 }
 
 export function useDaily(person: PersonId) {

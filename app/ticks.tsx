@@ -2,22 +2,23 @@
 // Optimistic: a tick shows at once, then saves. Without the API (local dev) ticks stay in this browser.
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import type { PersonId } from "../people";
-import type { TickState } from "../api/state";
+import type { TickState, TickType } from "../api/state";
 
-export type TickType = "daily" | "plan";
-type Value = boolean | null;
+export type { TickType };
+type Value = boolean | string | null;
 const LOCAL = "crossover.ticks";
-const empty = (): TickState => ({ daily: { can: {}, efe: {} }, plan: { can: {}, efe: {} } });
+const empty = (): TickState => ({ daily: { can: {}, efe: {} }, plan: { can: {}, efe: {} }, moves: { can: {}, efe: {} } });
 
 function readLocal(): TickState {
-  try { return { ...empty(), ...JSON.parse(localStorage.getItem(LOCAL) ?? "{}") }; } catch { return empty(); }
+  try { const e = empty(), s = JSON.parse(localStorage.getItem(LOCAL) ?? "{}"); return { daily: { ...e.daily, ...s.daily }, plan: { ...e.plan, ...s.plan }, moves: { ...e.moves, ...s.moves } }; } catch { return empty(); }
 }
 const writeLocal = (s: TickState) => { try { localStorage.setItem(LOCAL, JSON.stringify(s)); } catch { /* storage off */ } };
 
 function apply(s: TickState, person: PersonId, type: TickType, key: string, value: Value): TickState {
-  const bucket = { ...s[type][person] };
+  const field = type === "move" ? "moves" : type;
+  const bucket: Record<string, unknown> = { ...s[field][person] };
   if (value === null) delete bucket[key]; else bucket[key] = value;
-  return { ...s, [type]: { ...s[type], [person]: bucket } };
+  return { ...s, [field]: { ...s[field], [person]: bucket } };
 }
 
 interface Ticks { state: TickState; shared: boolean; saving: boolean; set: (person: PersonId, type: TickType, key: string, value: Value) => void }
@@ -33,7 +34,7 @@ export function TicksProvider({ children }: { children: ReactNode }) {
     let alive = true;
     const pull = () => fetch("api/state", { cache: "no-store" })
       .then((r) => (r.ok && (r.headers.get("content-type") ?? "").includes("json") ? r.json() : null))
-      .then((s: TickState | null) => { if (alive && s) { sharedRef.current = true; setShared(true); setState(s); writeLocal(s); } })
+      .then((s: TickState | null) => { if (alive && s) { sharedRef.current = true; setShared(true); const n = { ...empty(), ...s }; setState(n); writeLocal(n); } })
       .catch(() => {});
     pull();
     const onFocus = () => document.visibilityState === "visible" && pull(); // see the other person's ticks

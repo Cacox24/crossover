@@ -26,6 +26,12 @@ export interface PlanItem {
   alt?: string;                  // home option
   duo?: boolean;                 // done together
   optional?: boolean;
+  movedFrom?: string;            // set by applyMoves: the plan's own date
+}
+
+/** Rescheduled items (drag and drop): id → new date. The item keeps its id; movedFrom keeps the plan's date. */
+export function applyMoves(plan: PlanItem[], moves: Record<string, string> = {}): PlanItem[] {
+  return plan.map((it) => (moves[it.id] && moves[it.id] !== it.date ? { ...it, date: moves[it.id], movedFrom: it.date } : it));
 }
 
 /** What a recorded activity counts as for the plan. */
