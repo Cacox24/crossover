@@ -5,7 +5,9 @@
  },
  "plan": {
   "can": {},
-  "efe": {}
+  "efe": {
+   "efe-2026-11-30": true
+  }
  },
  "moves": {
   "can": {},
