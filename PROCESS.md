@@ -302,3 +302,15 @@ weekdays in Can's taper, and push.
 - Earlier today: Vercel deploy hook after the data commit (Vercel doesn't build the bot's commits); Sync button cooldown removed.
 
 **What I changed and why:** _(to fill in)_
+
+## 2026-12-02 18:55 Whoop as history
+
+**Asked (Efe):** Whoop is history only, I no longer wear it; then sent the Whoop data export.
+
+**Produced:** replaced the Whoop API sync (and its rotating-token handling and the need for a Whoop developer app and
+privacy policy) with `sync/whoop-import.ts`, which reads the export .zip once: workouts, sleeps and recovery, not the
+journal. Saved encrypted (`sync/history.ts`, AES-256-GCM, key in `EFE_HISTORY_KEY`) because the repo is public.
+Tested on the real export in a scratch copy with a throwaway key: 429 workouts → 159 kept sessions (walking and
+unnamed "Activity" excluded), 362 nights with sleep, HRV and resting HR, HRmax 193; Efe's page builds.
+
+**What I changed and why:** _(to fill in)_

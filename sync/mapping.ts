@@ -42,7 +42,9 @@ const WHOOP: Record<string, Mapped> = {
   weightlifting: { sport: "gym" }, powerlifting: { sport: "gym" }, strength_trainer: { sport: "gym" }, functional_fitness: { sport: "gym" },
   hiit: { sport: "other", otherKind: "endurance" }, hyrox: { sport: "other", otherKind: "endurance" }, crossfit: { sport: "other", otherKind: "endurance" },
   f45_training: { sport: "other", otherKind: "endurance" }, rowing: { sport: "other", otherKind: "endurance" }, spin: { sport: "other", otherKind: "endurance" },
-  cycling: { sport: "other", otherKind: "endurance" }, hiking_rucking: { sport: "other", otherKind: "endurance" }, swimming: { sport: "other", otherKind: "endurance" },
+  cycling: { sport: "other", otherKind: "endurance" }, mountain_biking: { sport: "other", otherKind: "endurance" }, hiking: { sport: "other", otherKind: "endurance" },
+  hiking_rucking: { sport: "other", otherKind: "endurance" }, swimming: { sport: "other", otherKind: "endurance" }, stairmaster: { sport: "other", otherKind: "endurance" },
+  volleyball: { sport: "other", otherKind: "court" },
   padel: { sport: "other", otherKind: "court" }, basketball: { sport: "other", otherKind: "court" }, squash: { sport: "other", otherKind: "court" }, jumping_rope: { sport: "other", otherKind: "court" },
 };
 export const whoopType = (name: string) => (name ?? "").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");

@@ -4,7 +4,7 @@
 // Secrets per person (in .env and as GitHub repo secrets):
 //   Can: GARMIN_PERSONAL_API_KEY,       secrets/google_token.json
 //   Efe: EFE_GARMIN_PERSONAL_API_KEY,   secrets/efe/google_token.json,
-//        EFE_WHOOP_CLIENT_ID, EFE_WHOOP_CLIENT_SECRET, EFE_WHOOP_REFRESH_TOKEN (sync/whoop-signin.mjs)
+//        EFE_HISTORY_KEY (decrypts history/efe-whoop.json, imported once by sync/whoop-import.ts)
 // The Google OAuth client (secrets/client_secret.json) is shared. A source with no secret is skipped.
 
 export type PersonId = "can" | "efe";
@@ -35,7 +35,7 @@ export const PEOPLE: Person[] = [
     devices: [
       { name: "Garmin", model: "", img: "devices/garmin.png", detail: "Activities · gym" },
       { name: "Fitbit", model: "", img: "devices/fitbit.png", detail: "Activities · sleep" },
-      { name: "Whoop", model: "", img: "devices/band.svg", detail: "Workouts · sleep · HRV" },
+      { name: "Whoop", model: "History", img: "devices/band.svg", detail: "Past workouts · sleep · HRV" },
     ],
   },
 ];

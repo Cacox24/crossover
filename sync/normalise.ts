@@ -6,7 +6,8 @@ import type { Session, Night, GymSet } from "../engine/types";
 import params from "../engine/params.json";
 import { deriveHrMax } from "../engine/hrmax";
 import { existsSync } from "node:fs";
-import { readJsonOr, writeJson, stripGps, P } from "./lib";
+import { readJsonOr, readEnv, envFor, writeJson, stripGps, P } from "./lib";
+import { loadHistory, historyFile } from "./history";
 import { mapGarmin, mapFitbit, mapWhoop, whoopType, isHyroxLike, MIN_SESSION_MIN, type Mapped } from "./mapping";
 import type { Activity } from "../engine/hyrox";
 import type { GarminActivity } from "./garmin";
@@ -97,7 +98,10 @@ for (const p of exercise) {
 
 // --- Whoop --------------------------------------------------------------------
 // Whoop has no HR stream in its API, only average/max, so for the same session Garmin and Fitbit win (§2.5).
-const whoopWorkouts = readJsonOr<any[]>(`${P.raw}/whoop/workouts.json`, []);
+// Whoop is history only: imported once by sync/whoop-import.ts into an encrypted file (sync/history.ts).
+const whoop = loadHistory<{ workouts: any[]; sleep: any[]; recovery: any[] }>(historyFile(P.id, "whoop"), envFor(readEnv(), "HISTORY_KEY"))
+  ?? { workouts: readJsonOr<any[]>(`${P.raw}/whoop/workouts.json`, []), sleep: readJsonOr<any[]>(`${P.raw}/whoop/sleep.json`, []), recovery: readJsonOr<any[]>(`${P.raw}/whoop/recovery.json`, []) };
+const whoopWorkouts = whoop.workouts;
 const taken = [...garminIntervals, ...fitbitSessions.map((c) => ({ startMs: c.startMs, endMs: c.endMs }))];
 const whoopSessions: Candidate[] = [];
 let whoopDuplicates = 0;
@@ -157,7 +161,7 @@ for (const p of readJsonOr<any[]>(`${P.raw}/fitbit/daily-heart-rate-variability_
 }
 // Whoop nights (wake-up date in its own time zone). Whoop measures HRV and resting HR in sleep, so it wins over Fitbit per field.
 const offsetS = (o?: string) => { const m = /^([+-])(\d\d):?(\d\d)$/.exec(o ?? ""); return m ? (m[1] === "-" ? -1 : 1) * (Number(m[2]) * 3600 + Number(m[3]) * 60) : 0; };
-const whoopSleep = readJsonOr<any[]>(`${P.raw}/whoop/sleep.json`, []).filter((x) => !x.nap && (!x.score_state || x.score_state === "SCORED"));
+const whoopSleep = whoop.sleep.filter((x) => !x.nap && (!x.score_state || x.score_state === "SCORED"));
 const wakeDay = new Map<string, string>();
 for (const sl of whoopSleep) {
   const day = new Date(Date.parse(sl.end) + offsetS(sl.timezone_offset) * 1000).toISOString().slice(0, 10);
@@ -166,7 +170,7 @@ for (const sl of whoopSleep) {
   const asleep = st ? (st.total_light_sleep_time_milli ?? 0) + (st.total_slow_wave_sleep_time_milli ?? 0) + (st.total_rem_sleep_time_milli ?? 0) : 0;
   if (asleep) night(day).sleepH = round1(asleep / 3.6e6);
 }
-for (const r of readJsonOr<any[]>(`${P.raw}/whoop/recovery.json`, [])) {
+for (const r of whoop.recovery) {
   const day = wakeDay.get(r.sleep_id);
   if (!day || (r.score_state && r.score_state !== "SCORED")) continue;
   if (r.score?.resting_heart_rate) night(day).rhr = r.score.resting_heart_rate;
