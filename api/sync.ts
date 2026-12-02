@@ -1,9 +1,9 @@
 // Vercel function behind the "Sync now" button.
 // POST starts the GitHub Action that runs `npm run sync` and commits public/data.json (Vercel then redeploys).
-// GET reports the latest run so the page can follow along. One sync per 10 minutes, so reviewers can't spam it.
+// GET reports the latest run so the page can follow along. Never two at once, and at most one start per 2 minutes.
 // Env (Vercel project settings): GH_TOKEN (fine-grained, Actions read/write on this repo only), GH_REPO = "Cacox24/crossover".
 const WORKFLOW = "sync.yml";
-const COOLDOWN_MS = 10 * 60 * 1000;
+const COOLDOWN_MS = 2 * 60 * 1000;
 
 async function gh(path: string, init: RequestInit = {}) {
   return fetch(`https://api.github.com/repos/${process.env.GH_REPO}${path}`, {
