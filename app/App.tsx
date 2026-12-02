@@ -130,7 +130,7 @@ function NoData({ name }: { name: string }) {
 type SyncState = "idle" | "starting" | "running" | "deploying" | "done" | "current" | "cooldown" | "error" | "unavailable";
 const SYNC_TEXT: Record<SyncState, string> = {
   idle: "", starting: "Starting…", running: "Getting your data…", deploying: "Updating the page…",
-  done: "Updated just now", current: "Already up to date", cooldown: "Just synced, try again shortly", error: "Couldn't sync, try again", unavailable: "Sync runs on the live site",
+  done: "Updated just now", current: "Already up to date", cooldown: "Already syncing", error: "Couldn't sync, try again", unavailable: "Sync runs on the live site",
 };
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
