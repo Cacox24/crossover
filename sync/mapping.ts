@@ -33,9 +33,25 @@ const FITBIT: Record<string, Mapped> = {
   ROWING_MACHINE: { sport: "other", otherKind: "endurance" }, WORKOUT: { sport: "other", otherKind: "endurance" },
 };
 
+// Whoop sport_name, normalised: lower case, anything not a letter or digit → "_".
+const WHOOP: Record<string, Mapped> = {
+  running: { sport: "running" }, treadmill: { sport: "running" }, track_running: { sport: "running" }, trail_running: { sport: "running" },
+  soccer: { sport: "football" }, football: { sport: "football" },
+  tennis: { sport: "tennis" },
+  rock_climbing: { sport: "bouldering" }, climbing: { sport: "bouldering" }, bouldering: { sport: "bouldering" }, climber: { sport: "bouldering" },
+  weightlifting: { sport: "gym" }, powerlifting: { sport: "gym" }, strength_trainer: { sport: "gym" }, functional_fitness: { sport: "gym" },
+  hiit: { sport: "other", otherKind: "endurance" }, hyrox: { sport: "other", otherKind: "endurance" }, crossfit: { sport: "other", otherKind: "endurance" },
+  f45_training: { sport: "other", otherKind: "endurance" }, rowing: { sport: "other", otherKind: "endurance" }, spin: { sport: "other", otherKind: "endurance" },
+  cycling: { sport: "other", otherKind: "endurance" }, hiking_rucking: { sport: "other", otherKind: "endurance" }, swimming: { sport: "other", otherKind: "endurance" },
+  padel: { sport: "other", otherKind: "court" }, basketball: { sport: "other", otherKind: "court" }, squash: { sport: "other", otherKind: "court" }, jumping_rope: { sport: "other", otherKind: "court" },
+};
+export const whoopType = (name: string) => (name ?? "").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+export const mapWhoop = (name: string): Mapped | undefined => WHOOP[whoopType(name)];
+
 /** Source types that count as Hyrox-style work when matching the Hyrox plan. */
 const HYROX_LIKE = new Set(["hiit", "indoor_cardio", "hyrox", "indoor_rowing", "HIGH_INTENSITY_INTERVAL_TRAINING", "HIIT",
-  "INTERVAL_TRAINING", "CIRCUIT_TRAINING", "CROSSFIT", "BOOTCAMP", "ROWING_MACHINE", "WORKOUT"]);
+  "INTERVAL_TRAINING", "CIRCUIT_TRAINING", "CROSSFIT", "BOOTCAMP", "ROWING_MACHINE", "WORKOUT",
+  "whoop:hiit", "whoop:hyrox", "whoop:crossfit", "whoop:f45_training", "whoop:rowing", "whoop:functional_fitness"]);
 export const isHyroxLike = (type: string) => HYROX_LIKE.has(type);
 
 export const mapGarmin = (typeKey: string): Mapped | undefined => GARMIN[typeKey];

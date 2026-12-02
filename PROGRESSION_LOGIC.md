@@ -115,7 +115,11 @@ fully replace running.
 | Garmin `cycling`, `e_bike_fitness`, `hiking`; Fitbit `BIKING`, `ELECTRIC_BIKE`, `HIKING`, `SWIMMING` | Other (endurance) |
 | Garmin `basketball`, `paddelball`, `jump_rope`; Fitbit `RACKET_SPORTS`, `VOLLEYBALL_BEACH` | Other (court) |
 | Garmin `hiit`, `indoor_cardio`, `hyrox`, `indoor_rowing`; Fitbit `HIGH_INTENSITY_INTERVAL_TRAINING`, `HIIT`, `INTERVAL_TRAINING`, `CIRCUIT_TRAINING`, `CROSSFIT`, `BOOTCAMP`, `ROWING_MACHINE`, `WORKOUT` | Other (endurance), flagged Hyrox-style for §13 |
-| Walking (both), `breathwork`, anything else | Excluded |
+| Whoop `running`, `soccer`, `tennis`, `rock climbing`, `weightlifting`/`functional fitness`/`strength trainer`; `hiit`, `hyrox`, `crossfit`, `rowing`, `spin`, `cycling` (Other endurance, Hyrox-style where it applies) | as for Garmin/Fitbit |
+| Walking (all), `breathwork`, `meditation`, anything else | Excluded |
+
+Whoop (API v2) gives average and max HR per workout but no HR stream, so when two devices record the same session
+(§2.5 overlap) Garmin wins, then Fitbit, then Whoop. For nights, Whoop's sleep, resting HR and HRV win over Fitbit's.
 
 ### 2.3 Daily recovery signals (Fitbit, worn at night)
 

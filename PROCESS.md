@@ -287,3 +287,18 @@ weekdays in Can's taper, and push.
   (`api/state.ts`, type `move`), `applyMoves` in `engine/hyrox.ts` (+ test). Moved items show where they came from.
 
 **What I changed and why:** _(to fill in)_
+
+## 2026-12-02 18:45 Efe's devices: Garmin, Fitbit, Whoop
+
+**Asked (Efe):** connect my Garmin, Fitbit and Whoop.
+
+**Produced:**
+- Garmin and Fitbit needed no code: Efe's keys go in the `EFE_` secrets.
+- Whoop: `sync/whoop-signin.mjs` (one-off OAuth sign-in), `sync/whoop.ts` (workouts, sleep, recovery via API v2),
+  mapping and dedupe in `sync/mapping.ts` / `sync/normalise.ts` (Garmin > Fitbit > Whoop for sessions; Whoop wins for
+  nights), PROGRESSION_LOGIC §2.2b. Tested with made-up Whoop records: duplicates dropped, nights built, engine runs.
+- Whoop's refresh token rotates on every use, so the workflow commits the newest one encrypted with a key derived from
+  the client secret (`sync/whoop-token.ts`); the commit step now runs even if the sync fails, so a spent token is never lost.
+- Earlier today: Vercel deploy hook after the data commit (Vercel doesn't build the bot's commits); Sync button cooldown removed.
+
+**What I changed and why:** _(to fill in)_

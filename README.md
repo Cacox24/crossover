@@ -44,9 +44,13 @@ with their data file, `.env` prefix and secrets folder. The Hyrox tab shows both
 crossed off by synced activities, how each sport feeds Hyrox fitness, the sessions done together, and the
 daily squats + push-ups (also the Daily button in the top bar).
 
-- **Efe's devices:** Garmin → `EFE_GARMIN_PERSONAL_API_KEY` in `.env` (repo secret of the same name).
-  Fitbit → `PERSON=efe node sync/test-google.mjs` once (Efe added as a test user on the OAuth app), then put
-  `secrets/efe/google_token.json` in the repo secret `EFE_GOOGLE_TOKEN_JSON`. Add his device to `people.ts`.
+- **Efe's devices** (repo secrets; a missing one is skipped):
+  - Garmin → `EFE_GARMIN_PERSONAL_API_KEY` (Garmin Connect → Personal API Key → Create Key).
+  - Fitbit → `PERSON=efe node sync/test-google.mjs` once, then `secrets/efe/google_token.json` → `EFE_GOOGLE_TOKEN_JSON`.
+  - Whoop → an app at developer-dashboard.whoop.com (redirect `http://localhost:8735/callback`), its id and secret in
+    `.env` and as `EFE_WHOOP_CLIENT_ID` / `EFE_WHOOP_CLIENT_SECRET`, then `PERSON=efe node sync/whoop-signin.mjs` and
+    `secrets/efe/whoop_refresh_token` → `EFE_WHOOP_REFRESH_TOKEN`. Whoop syncs on GitHub only: its token changes on
+    every use, and the run keeps the newest one encrypted in `whoop/efe.json`.
 - **Ticks** (daily, and plan items done without a device) are shared through `api/state.ts`, which keeps
   `state.json` on the `state` branch. The Vercel `GH_TOKEN` needs Contents read/write as well as Actions.
   Without it, ticks stay in the browser.

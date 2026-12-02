@@ -7,7 +7,7 @@ import params from "../engine/params.json";
 import { deriveHrMax } from "../engine/hrmax";
 import { existsSync } from "node:fs";
 import { readJsonOr, writeJson, stripGps, P } from "./lib";
-import { mapGarmin, mapFitbit, isHyroxLike, MIN_SESSION_MIN, type Mapped } from "./mapping";
+import { mapGarmin, mapFitbit, mapWhoop, whoopType, isHyroxLike, MIN_SESSION_MIN, type Mapped } from "./mapping";
 import type { Activity } from "../engine/hyrox";
 import type { GarminActivity } from "./garmin";
 
@@ -95,7 +95,32 @@ for (const p of exercise) {
   fitbitSessions.push({ session: s, startMs, endMs, type: e.exerciseType });
 }
 
-const sessions = stripGps([...garminSessions, ...fitbitSessions].map((c) => c.session))
+// --- Whoop --------------------------------------------------------------------
+// Whoop has no HR stream in its API, only average/max, so for the same session Garmin and Fitbit win (§2.5).
+const whoopWorkouts = readJsonOr<any[]>(`${P.raw}/whoop/workouts.json`, []);
+const taken = [...garminIntervals, ...fitbitSessions.map((c) => ({ startMs: c.startMs, endMs: c.endMs }))];
+const whoopSessions: Candidate[] = [];
+let whoopDuplicates = 0;
+for (const w of whoopWorkouts) {
+  if (w.score_state && w.score_state !== "SCORED") continue;
+  const m = mapWhoop(w.sport_name);
+  if (!m) { exclude("whoop", whoopType(w.sport_name)); continue; }
+  const startMs = Date.parse(w.start), endMs = Date.parse(w.end);
+  const durationMin = (endMs - startMs) / 60000;
+  if (durationMin < MIN_SESSION_MIN) { tooShort++; continue; }
+  if (taken.some((t) => overlap(t, { startMs, endMs }) >= params.dedupe_min_overlap)) { whoopDuplicates++; continue; }
+  const sc = w.score ?? {};
+  const s: Session = {
+    id: `whoop:${w.id}`, ...sportOf(m), source: "whoop",
+    start: new Date(startMs).toISOString(), durationMin: round1(durationMin),
+    avgHr: sc.average_heart_rate || undefined, maxHr: sc.max_heart_rate || undefined,
+  };
+  if ((m.sport === "running" || m.sport === "football" || m.sport === "tennis") && sc.distance_meter) s.distanceM = Math.round(sc.distance_meter);
+  if (m.sport === "running" && sc.altitude_gain_meter) s.elevGainM = sc.altitude_gain_meter;
+  whoopSessions.push({ session: s, startMs, endMs, type: `whoop:${whoopType(w.sport_name)}` });
+}
+
+const sessions = stripGps([...garminSessions, ...fitbitSessions, ...whoopSessions].map((c) => c.session))
   .sort((a, b) => a.start.localeCompare(b.start));
 
 // Optional check-ins (BUILD_PLAN §5.5): checkins.json = { "<session id>": { rpe?, topGrade? } }
@@ -130,13 +155,30 @@ for (const p of readJsonOr<any[]>(`${P.raw}/fitbit/daily-heart-rate-variability_
   const h = p.dailyHeartRateVariability;
   if (h?.averageHeartRateVariabilityMilliseconds) night(ymd(h.date)).rmssd = h.averageHeartRateVariabilityMilliseconds;
 }
+// Whoop nights (wake-up date in its own time zone). Whoop measures HRV and resting HR in sleep, so it wins over Fitbit per field.
+const offsetS = (o?: string) => { const m = /^([+-])(\d\d):?(\d\d)$/.exec(o ?? ""); return m ? (m[1] === "-" ? -1 : 1) * (Number(m[2]) * 3600 + Number(m[3]) * 60) : 0; };
+const whoopSleep = readJsonOr<any[]>(`${P.raw}/whoop/sleep.json`, []).filter((x) => !x.nap && (!x.score_state || x.score_state === "SCORED"));
+const wakeDay = new Map<string, string>();
+for (const sl of whoopSleep) {
+  const day = new Date(Date.parse(sl.end) + offsetS(sl.timezone_offset) * 1000).toISOString().slice(0, 10);
+  wakeDay.set(sl.id, day);
+  const st = sl.score?.stage_summary;
+  const asleep = st ? (st.total_light_sleep_time_milli ?? 0) + (st.total_slow_wave_sleep_time_milli ?? 0) + (st.total_rem_sleep_time_milli ?? 0) : 0;
+  if (asleep) night(day).sleepH = round1(asleep / 3.6e6);
+}
+for (const r of readJsonOr<any[]>(`${P.raw}/whoop/recovery.json`, [])) {
+  const day = wakeDay.get(r.sleep_id);
+  if (!day || (r.score_state && r.score_state !== "SCORED")) continue;
+  if (r.score?.resting_heart_rate) night(day).rhr = r.score.resting_heart_rate;
+  if (r.score?.hrv_rmssd_milli) night(day).rmssd = Math.round(r.score.hrv_rmssd_milli * 10) / 10;
+}
 const nightList = [...nights.values()].sort((a, b) => a.date.localeCompare(b.date));
 
 // --- HRmax --------------------------------------------------------------------
 const hrMax = deriveHrMax(sessions);
 
 // Light activity list for the Hyrox page: what was done when, plus gym exercise names (daily squats + push-ups).
-const activities: Activity[] = [...garminSessions, ...fitbitSessions]
+const activities: Activity[] = [...garminSessions, ...fitbitSessions, ...whoopSessions]
   .map((c) => ({
     start: c.session.start, durationMin: c.session.durationMin, sport: c.session.sport,
     hyrox: isHyroxLike(c.type) || undefined,
@@ -166,6 +208,7 @@ for (const m of Object.keys(byMonth).sort())
 console.log(["total  ", ...cols.map((c) => String(sessions.filter((s) => s.sport === c).length).padStart(6))].join(""));
 console.log(`\nSessions: ${sessions.length} (garmin ${garminSessions.length}, fitbit ${fitbitSessions.length}, fitbit with HR samples ${fitbitSessions.filter((c) => c.session.hrSamples).length})`);
 console.log(`Duplicates removed (Fitbit copy dropped, Garmin kept): ${duplicates.length}`);
+console.log(`Whoop: ${whoopSessions.length} sessions kept, ${whoopDuplicates} duplicates of Garmin/Fitbit dropped`);
 for (const d of duplicates) console.log(`  ${d.fitbit}  ↔ garmin ${d.garmin}  overlap ${d.overlap}`);
 console.log(`Dropped < ${MIN_SESSION_MIN} min: ${tooShort}`);
 console.log(`Check-ins applied: ${nCheckins}`);

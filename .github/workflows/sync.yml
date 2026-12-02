@@ -1,7 +1,9 @@
 # Pulls Garmin + Fitbit, rebuilds public/data.json, commits it. Vercel redeploys on the push.
 # Started by the Sync button (api/sync.ts) and once every morning.
 # Repo secrets: GARMIN_PERSONAL_API_KEY, GOOGLE_CLIENT_SECRET_JSON, GOOGLE_TOKEN_JSON (contents of the files in secrets/).
-# Efe (optional, a missing one is skipped): EFE_GARMIN_PERSONAL_API_KEY, EFE_GOOGLE_TOKEN_JSON (secrets/efe/google_token.json).
+# Efe (optional, a missing one is skipped): EFE_GARMIN_PERSONAL_API_KEY, EFE_GOOGLE_TOKEN_JSON (secrets/efe/google_token.json),
+#   EFE_WHOOP_CLIENT_ID, EFE_WHOOP_CLIENT_SECRET, EFE_WHOOP_REFRESH_TOKEN (from sync/whoop-signin.mjs).
+# Whoop's refresh token changes on every use, so the run commits the newest one, encrypted, to whoop/ (sync/whoop-token.ts).
 # VERCEL_DEPLOY_HOOK: Vercel only builds commits by people on the project, so after the bot's data commit
 # this hook asks Vercel to build main (Vercel → Settings → Git → Deploy Hooks, branch main).
 name: Sync
@@ -32,6 +34,9 @@ jobs:
           GOOGLE_TOKEN_JSON: ${{ secrets.GOOGLE_TOKEN_JSON }}
           EFE_GARMIN_KEY: ${{ secrets.EFE_GARMIN_PERSONAL_API_KEY }}
           EFE_GOOGLE_TOKEN_JSON: ${{ secrets.EFE_GOOGLE_TOKEN_JSON }}
+          EFE_WHOOP_CLIENT_ID: ${{ secrets.EFE_WHOOP_CLIENT_ID }}
+          EFE_WHOOP_CLIENT_SECRET: ${{ secrets.EFE_WHOOP_CLIENT_SECRET }}
+          EFE_WHOOP_REFRESH_TOKEN: ${{ secrets.EFE_WHOOP_REFRESH_TOKEN }}
         run: |
           mkdir -p secrets/efe
           printf '%s' "$GOOGLE_CLIENT_SECRET_JSON" > secrets/client_secret.json
@@ -39,14 +44,19 @@ jobs:
           if [ -n "$EFE_GOOGLE_TOKEN_JSON" ]; then printf '%s' "$EFE_GOOGLE_TOKEN_JSON" > secrets/efe/google_token.json; fi
           printf 'GARMIN_PERSONAL_API_KEY=%s\nGARMIN_BASE_URL=https://personal.connectapi.garmin.com\nGOOGLE_CLIENT_SECRET_FILE=secrets/client_secret.json\n' "$GARMIN_KEY" > .env
           if [ -n "$EFE_GARMIN_KEY" ]; then printf 'EFE_GARMIN_PERSONAL_API_KEY=%s\n' "$EFE_GARMIN_KEY" >> .env; fi
+          if [ -n "$EFE_WHOOP_REFRESH_TOKEN" ]; then printf 'EFE_WHOOP_CLIENT_ID=%s\nEFE_WHOOP_CLIENT_SECRET=%s\nEFE_WHOOP_REFRESH_TOKEN=%s\n' "$EFE_WHOOP_CLIENT_ID" "$EFE_WHOOP_CLIENT_SECRET" "$EFE_WHOOP_REFRESH_TOKEN" >> .env; fi
       - run: npm run sync
       - name: Commit data
+        # always(): even if a later step failed, a rotated Whoop token must be saved or the next run can't sign in.
+        if: always()
         run: |
           git config user.name "crossover-sync"
           git config user.email "crossover-sync@users.noreply.github.com"
           git add public/data.json public/data.efe.json
+          if [ -d whoop ]; then git add whoop; fi
           git diff --cached --quiet && echo "No changes" && exit 0
           git commit -m "Sync data"
+          git pull --rebase origin main
           git push
           echo "pushed=1" >> "$GITHUB_OUTPUT"
         id: commit

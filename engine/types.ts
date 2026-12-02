@@ -12,7 +12,7 @@ export interface Session {
   id: string;
   sport: Sport | "other";
   otherKind?: OtherKind;            // only when sport === "other"
-  source: "garmin" | "fitbit";
+  source: "garmin" | "fitbit" | "whoop";
   start: string;                    // ISO 8601, UTC
   durationMin: number;
   avgHr?: number;
