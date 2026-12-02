@@ -1,16 +1,17 @@
 // Google Health API (Fitbit): exercise (from 2026-08-01), sleep, daily RHR,
 // daily HRV, and HR samples inside each kept exercise session.
-// Run: npx tsx sync/google.ts  → raw/fitbit/*.json
+// Run: PERSON=can|efe npx tsx sync/google.ts  → <raw>/fitbit/*.json
 // Reuses the saved refresh token; never prints tokens.
 import { readFileSync, existsSync } from "node:fs";
-import { writeJson } from "./lib";
+import { writeJson, P } from "./lib";
 import { mapFitbit, MIN_SESSION_MIN } from "./mapping";
 
 const EXERCISE_FROM = "2026-08-01T00:00:00Z";
 const BASE = "https://health.googleapis.com/v4/users/me/dataTypes";
-const TOKEN_FILE = "secrets/google_token.json";
+const TOKEN_FILE = `${P.secrets}/google_token.json`;
+const RAW = `${P.raw}/fitbit`;
 
-if (!existsSync(TOKEN_FILE)) { console.error("✗ no saved Google sign-in; run node sync/test-google.mjs once"); process.exit(1); }
+if (!existsSync(TOKEN_FILE)) { console.log(`· ${P.name}: no Google sign-in (${TOKEN_FILE}), skipped`); process.exit(0); }
 const cs = JSON.parse(readFileSync("secrets/client_secret.json", "utf8")).installed;
 const saved = JSON.parse(readFileSync(TOKEN_FILE, "utf8"));
 const tr = await fetch(cs.token_uri, {
@@ -54,7 +55,7 @@ async function listAll(type: string, params: Record<string, string>, stop?: (pts
 const exAll = await listAll("exercise", { pageSize: "25" },
   (pts) => pts.length > 0 && pts.every((p) => p.exercise.interval.startTime < EXERCISE_FROM));
 const exercise = exAll.filter((p) => p.exercise.interval.startTime >= EXERCISE_FROM);
-writeJson("raw/fitbit/exercise_all.json", exercise);
+writeJson(`${RAW}/exercise_all.json`, exercise);
 console.log(`✓ exercise since ${EXERCISE_FROM.slice(0, 10)}: ${exercise.length}`);
 
 // --- daily recovery ---------------------------------------------------------
@@ -64,7 +65,7 @@ for (const [type, file, size] of [
   ["daily-heart-rate-variability", "daily-heart-rate-variability_all.json", "100"],
 ] as const) {
   const pts = await listAll(type, { pageSize: size });
-  writeJson(`raw/fitbit/${file}`, pts);
+  writeJson(`${RAW}/${file}`, pts);
   console.log(`✓ ${type}: ${pts.length}`);
 }
 
@@ -84,6 +85,6 @@ for (const p of kept) {
     .map((s): [string, number] => [s.heartRate.sampleTime.physicalTime, Number(s.heartRate.beatsPerMinute)])
     .sort((a, b) => a[0].localeCompare(b[0]));
 }
-writeJson("raw/fitbit/exercise_hr.json", hr);
+writeJson(`${RAW}/exercise_hr.json`, hr);
 const nSamples = Object.values(hr).reduce((n, s) => n + s.length, 0);
 console.log(`✓ HR samples for ${kept.length} kept sessions: ${nSamples} samples`);

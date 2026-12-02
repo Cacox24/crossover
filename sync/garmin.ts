@@ -1,7 +1,7 @@
 // Garmin Personal API: page through ALL activities, keep only needed fields.
-// Run: npx tsx sync/garmin.ts  → raw/garmin/activities_all.json
+// Run: PERSON=can|efe npx tsx sync/garmin.ts  → <raw>/garmin/activities_all.json
 // Never prints the API key or token.
-import { readEnv, writeJson, stripGps } from "./lib";
+import { readEnv, writeJson, stripGps, envFor, P } from "./lib";
 
 export interface GarminActivity {
   activityId: number;
@@ -19,15 +19,17 @@ export interface GarminActivity {
 
 const env = readEnv();
 const BASE = env.GARMIN_BASE_URL || "https://personal.connectapi.garmin.com";
+const KEY = envFor(env, "GARMIN_PERSONAL_API_KEY");
+if (!KEY) { console.log(`· ${P.name}: no Garmin key, skipped`); process.exit(0); }
 
 const tr = await fetch(`${BASE}/personalapitoken-service/personal-api/personal-api-key/token`, {
-  method: "POST", headers: { Authorization: `ApiKey ${env.GARMIN_PERSONAL_API_KEY}` },
+  method: "POST", headers: { Authorization: `ApiKey ${KEY}` },
 });
 if (!tr.ok) { console.error(`✗ token HTTP ${tr.status}`); process.exit(1); }
 const tt = (await tr.text()).trim();
 let token: string;
 try { const j = JSON.parse(tt); token = typeof j === "string" ? j : (j.access_token ?? j.accessToken); } catch { token = tt; }
-console.log("✓ garmin token");
+console.log(`✓ ${P.name}: garmin token`);
 
 const PAGE = 100;
 const all: any[] = [];
@@ -60,5 +62,5 @@ const slim: GarminActivity[] = all
     })),
   }));
 
-writeJson("raw/garmin/activities_all.json", slim);
-console.log(`✓ garmin activities: ${slim.length} → raw/garmin/activities_all.json`);
+writeJson(`${P.raw}/garmin/activities_all.json`, slim);
+console.log(`✓ ${P.name}: garmin activities ${slim.length} → ${P.raw}/garmin/activities_all.json`);

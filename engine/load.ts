@@ -25,7 +25,7 @@ export const isHrSport = (s: SessionSport) => HR_SPORTS.includes(s);
 /** §2.1 HRrest: rolling median of daily resting HR over the window ending on `day`. */
 export function hrRestLookup(nights: Night[], p: Params) {
   const rhr = nights.filter((n) => n.rhr).sort((a, b) => a.date.localeCompare(b.date));
-  if (!rhr.length) throw new Error("no resting HR data: HRrest can't be derived");
+  if (!rhr.length) return () => p.hrrest_default; // no overnight device yet: [assumption] default
   const w = p.hrrest_window_days;
   const earliest = median(rhr.slice(0, w).map((n) => n.rhr!)); // before Fitbit history starts
   return (day: string) => {

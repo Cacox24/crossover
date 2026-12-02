@@ -269,5 +269,22 @@
     },
     "days": 7,
     "median_days": 90
+  },
+  "hrrest_default": 60,
+  "hrmax_default": 190,
+  "hyrox": {
+    "weights": {
+      "engine": 0.5,
+      "speed": 0.05,
+      "legs": 0.3,
+      "pull": 0.15
+    },
+    "match_min_minutes": 15,
+    "daily_exercises": [
+      [
+        "SQUAT",
+        "PUSH_UP"
+      ]
+    ]
   }
 }

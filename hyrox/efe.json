@@ -1,0 +1,578 @@
+[
+ {
+  "id": "efe-2026-11-30",
+  "date": "2026-11-30",
+  "title": "Strength at home (30 min)",
+  "kind": "strength",
+  "phase": "Pre-block",
+  "detail": "Do the Home option today. Gym version: superset, 60 s rest: squats 3×8 + RDL 3×8, then walking lunges 2×20 + push press 3×8. Finisher: 30 thrusters",
+  "alt": "30 min: backpack squats 3×15, single-leg RDL 3×10/leg, push-ups 3×max, backpack rows 3×12. Finisher: 30 backpack thrusters"
+ },
+ {
+  "id": "efe-2026-12-01",
+  "date": "2026-12-01",
+  "title": "Intervals (35 min)",
+  "kind": "run",
+  "phase": "Pre-block",
+  "detail": "8 min warm-up, hard solo 1 km test, 4 min rest, then 3 × 1 km at race pace (test pace + 30–45 s), 90 s rest. 5 min cool-down"
+ },
+ {
+  "id": "efe-2026-12-02",
+  "date": "2026-12-02",
+  "title": "Bouldering",
+  "kind": "bouldering",
+  "phase": "Pre-block",
+  "detail": "Normal session (keep it easy if a key session is next day)",
+  "alt": "30 min grip & core (instead of bouldering): 4 × 60 s heavy carry (bags/water bottles), backpack rows 4×12, towel/bar hangs 4 × max, plank 3×45 s, side plank 2×30 s/side. Keep it moderate – circuit tomorrow"
+ },
+ {
+  "id": "efe-2026-12-03",
+  "date": "2026-12-03",
+  "title": "Hyrox circuit (30 min)",
+  "kind": "hyrox",
+  "phase": "Pre-block",
+  "detail": "No Hyrox kit until 10 Jan – do the Home option (pushing a car in an empty car park is the best sled substitute). Gym version if you get access: 3 rounds: 800 m run + station. Use: sled push 2 × 12.5 m, wall balls 20, farmers carry 100 m",
+  "alt": "30 min – 3 rounds: 800 m run, 20 backpack thrusters, 10 burpee broad jumps, 40 m backpack lunges"
+ },
+ {
+  "id": "efe-2026-12-04",
+  "date": "2026-12-04",
+  "title": "Rest",
+  "kind": "rest",
+  "phase": "Pre-block",
+  "detail": "Walk / mobility 10–15 min"
+ },
+ {
+  "id": "efe-2026-12-05",
+  "date": "2026-12-05",
+  "title": "Easy run (30 min)",
+  "kind": "run",
+  "phase": "Pre-block",
+  "detail": "30 min conversational pace"
+ },
+ {
+  "id": "efe-2026-12-06",
+  "date": "2026-12-06",
+  "title": "Engine (25 min)",
+  "kind": "hyrox",
+  "phase": "Pre-block",
+  "detail": "No Hyrox kit until 10 Jan – do the Home option (pushing a car in an empty car park is the best sled substitute). Gym version if you get access: 5 min warm-up, then 3 rounds: 500 m row + 15 wall balls + 10 burpee broad jumps, 1 min rest",
+  "alt": "25 min – 3 rounds: 1 min hill/stair sprint + 15 backpack thrusters + 10 burpee broad jumps"
+ },
+ {
+  "id": "efe-2026-12-07",
+  "date": "2026-12-07",
+  "title": "Intervals (40 min)",
+  "kind": "run",
+  "phase": "Pre-block",
+  "detail": "10 min warm-up, 4 × 1 km at race pace, 90 s rest, 5 min cool-down"
+ },
+ {
+  "id": "efe-2026-12-08",
+  "date": "2026-12-08",
+  "title": "Strength (30 min)",
+  "kind": "strength",
+  "phase": "Pre-block",
+  "detail": "Superset, 60 s rest: squats 4×8 + rows 3×10, then RDL 3×8 + push press 3×8. Finisher: 40 thrusters",
+  "alt": "30 min: backpack squats 4×15, single-leg RDL 3×10/leg, push-ups 4×max, backpack rows 4×12. Finisher: 40 backpack thrusters"
+ },
+ {
+  "id": "efe-2026-12-09",
+  "date": "2026-12-09",
+  "title": "Bouldering",
+  "kind": "bouldering",
+  "phase": "Pre-block",
+  "detail": "Normal session (keep it easy if a key session is next day)",
+  "alt": "30 min grip & core (instead of bouldering): 4 × 60 s heavy carry (bags/water bottles), backpack rows 4×12, towel/bar hangs 4 × max, plank 3×45 s, side plank 2×30 s/side. Keep it moderate – circuit tomorrow"
+ },
+ {
+  "id": "efe-2026-12-10",
+  "date": "2026-12-10",
+  "title": "Hyrox circuit (35 min)",
+  "kind": "hyrox",
+  "phase": "Pre-block",
+  "detail": "No Hyrox kit until 10 Jan – do the Home option (pushing a car in an empty car park is the best sled substitute). Gym version if you get access: 4 rounds: 800 m run + station. Use: sled pull, SkiErg 500 m, sandbag lunges 40 m, burpee broad jumps 20",
+  "alt": "35 min – 4 rounds: 800 m run, 20 backpack thrusters, 10 burpee broad jumps, 40 m backpack lunges"
+ },
+ {
+  "id": "efe-2026-12-11",
+  "date": "2026-12-11",
+  "title": "Rest",
+  "kind": "rest",
+  "phase": "Pre-block",
+  "detail": "Walk / mobility 10–15 min"
+ },
+ {
+  "id": "efe-2026-12-12",
+  "date": "2026-12-12",
+  "title": "Easy run",
+  "kind": "run",
+  "phase": "Pre-block",
+  "detail": "50 min easy – full training starts today"
+ },
+ {
+  "id": "efe-2026-12-13",
+  "date": "2026-12-13",
+  "title": "Strength + engine",
+  "kind": "strength",
+  "phase": "Pre-block",
+  "detail": "No Hyrox kit until 10 Jan – do the Home option (pushing a car in an empty car park is the best sled substitute). Gym version if you get access: Deadlift 4×6, then 3 rounds: 500 m SkiErg + 20 wall balls + 50 m farmers carry",
+  "alt": "Backpack deadlifts 4×10, then 3 rounds: 2 min hill sprints/stairs + 15 thrusters + 10 burpee broad jumps"
+ },
+ {
+  "id": "efe-2026-12-14",
+  "date": "2026-12-14",
+  "title": "Intervals",
+  "kind": "run",
+  "phase": "Base",
+  "detail": "6 × 1 km at race pace, 90 s rest"
+ },
+ {
+  "id": "efe-2026-12-15",
+  "date": "2026-12-15",
+  "title": "Strength",
+  "kind": "strength",
+  "phase": "Base",
+  "detail": "Squats 4×6 (heavier), RDL 3×8, sandbag/DB lunges 3×20, push press 4×6, pull-ups/rows 4×8. Finisher: 50 thrusters",
+  "alt": "Backpack squats 4×15, single-leg RDL 3×10/leg, push-ups 4×max, backpack rows 4×12, wall sit 3×60s. Finisher: 50 backpack thrusters"
+ },
+ {
+  "id": "efe-2026-12-16",
+  "date": "2026-12-16",
+  "title": "Bouldering",
+  "kind": "bouldering",
+  "phase": "Base",
+  "detail": "Normal session (keep it easy if a key session is next day)",
+  "alt": "40 min grip, core & easy engine: 15 min easy jog, then 3 rounds: 60 s heavy carry, 12 backpack rows, max bar/towel hang, 45 s plank"
+ },
+ {
+  "id": "efe-2026-12-17",
+  "date": "2026-12-17",
+  "title": "Hyrox circuit",
+  "kind": "hyrox",
+  "phase": "Base",
+  "detail": "No Hyrox kit until 10 Jan – do the Home option (pushing a car in an empty car park is the best sled substitute). Gym version if you get access: 4 rounds: 1 km run + station. Use: sled push, sled pull, wall balls 25, row 500 m",
+  "alt": "4 rounds – Rounds of: 1 km run, 30 backpack thrusters, 20 burpee broad jumps, 40 m backpack lunges, 60 s heavy carry"
+ },
+ {
+  "id": "efe-2026-12-18",
+  "date": "2026-12-18",
+  "title": "Rest",
+  "kind": "rest",
+  "phase": "Base",
+  "detail": "Walk / mobility 10–15 min"
+ },
+ {
+  "id": "efe-2026-12-19",
+  "date": "2026-12-19",
+  "title": "Easy run",
+  "kind": "run",
+  "phase": "Base",
+  "detail": "55 min easy"
+ },
+ {
+  "id": "efe-2026-12-20",
+  "date": "2026-12-20",
+  "title": "Strength + engine",
+  "kind": "strength",
+  "phase": "Base",
+  "detail": "No Hyrox kit until 10 Jan – do the Home option (pushing a car in an empty car park is the best sled substitute). Gym version if you get access: Deadlift 4×5, then 4 rounds: 500 m row + 20 wall balls + 10 burpee broad jumps",
+  "alt": "Backpack deadlifts 4×10, then 3 rounds: 2 min hill sprints/stairs + 15 thrusters + 10 burpee broad jumps"
+ },
+ {
+  "id": "efe-2026-12-21",
+  "date": "2026-12-21",
+  "title": "Intervals",
+  "kind": "run",
+  "phase": "Holidays",
+  "detail": "6 × 1 km at race pace, 90 s rest"
+ },
+ {
+  "id": "efe-2026-12-22",
+  "date": "2026-12-22",
+  "title": "Rest",
+  "kind": "rest",
+  "phase": "Holidays",
+  "detail": "Walk / mobility 10–15 min"
+ },
+ {
+  "id": "efe-2026-12-23",
+  "date": "2026-12-23",
+  "title": "Bouldering (optional)",
+  "kind": "bouldering",
+  "phase": "Holidays",
+  "detail": "Normal session (keep it easy if a key session is next day)",
+  "alt": "40 min grip, core & easy engine: 15 min easy jog, then 3 rounds: 60 s heavy carry, 12 backpack rows, max bar/towel hang, 45 s plank",
+  "optional": true
+ },
+ {
+  "id": "efe-2026-12-24",
+  "date": "2026-12-24",
+  "title": "Hyrox circuit",
+  "kind": "hyrox",
+  "phase": "Holidays",
+  "detail": "Home circuit, 4 rounds",
+  "alt": "4 rounds – Rounds of: 1 km run, 30 backpack thrusters, 20 burpee broad jumps, 40 m backpack lunges, 60 s heavy carry"
+ },
+ {
+  "id": "efe-2026-12-25",
+  "date": "2026-12-25",
+  "title": "Rest",
+  "kind": "rest",
+  "phase": "Holidays",
+  "detail": "Walk / mobility 10–15 min"
+ },
+ {
+  "id": "efe-2026-12-26",
+  "date": "2026-12-26",
+  "title": "Easy run",
+  "kind": "run",
+  "phase": "Holidays",
+  "detail": "50 min easy"
+ },
+ {
+  "id": "efe-2026-12-27",
+  "date": "2026-12-27",
+  "title": "Rest",
+  "kind": "rest",
+  "phase": "Holidays",
+  "detail": "Walk / mobility 10–15 min"
+ },
+ {
+  "id": "efe-2026-12-28",
+  "date": "2026-12-28",
+  "title": "Intervals",
+  "kind": "run",
+  "phase": "Holidays",
+  "detail": "7 × 1 km at race pace, 75 s rest"
+ },
+ {
+  "id": "efe-2026-12-29",
+  "date": "2026-12-29",
+  "title": "Rest",
+  "kind": "rest",
+  "phase": "Holidays",
+  "detail": "Walk / mobility 10–15 min"
+ },
+ {
+  "id": "efe-2026-12-30",
+  "date": "2026-12-30",
+  "title": "Bouldering (optional)",
+  "kind": "bouldering",
+  "phase": "Holidays",
+  "detail": "Normal session (keep it easy if a key session is next day)",
+  "alt": "40 min grip, core & easy engine: 15 min easy jog, then 3 rounds: 60 s heavy carry, 12 backpack rows, max bar/towel hang, 45 s plank",
+  "optional": true
+ },
+ {
+  "id": "efe-2026-12-31",
+  "date": "2026-12-31",
+  "title": "Hyrox circuit",
+  "kind": "hyrox",
+  "phase": "Holidays",
+  "detail": "Home circuit, 4 rounds – move faster than last week",
+  "alt": "4 rounds – Rounds of: 1 km run, 30 backpack thrusters, 20 burpee broad jumps, 40 m backpack lunges, 60 s heavy carry"
+ },
+ {
+  "id": "efe-2027-01-01",
+  "date": "2027-01-01",
+  "title": "Rest",
+  "kind": "rest",
+  "phase": "Holidays",
+  "detail": "Walk / mobility 10–15 min"
+ },
+ {
+  "id": "efe-2027-01-02",
+  "date": "2027-01-02",
+  "title": "Easy run",
+  "kind": "run",
+  "phase": "Holidays",
+  "detail": "55 min easy"
+ },
+ {
+  "id": "efe-2027-01-03",
+  "date": "2027-01-03",
+  "title": "Strength (optional)",
+  "kind": "strength",
+  "phase": "Holidays",
+  "detail": "Home strength day if you feel fresh",
+  "alt": "Backpack squats 4×15, single-leg RDL 3×10/leg, push-ups 4×max, backpack rows 4×12, wall sit 3×60s. Finisher: 40 backpack thrusters",
+  "optional": true
+ },
+ {
+  "id": "efe-2027-01-04",
+  "date": "2027-01-04",
+  "title": "Intervals",
+  "kind": "run",
+  "phase": "Specific",
+  "detail": "8 × 1 km at race pace, 75 s rest"
+ },
+ {
+  "id": "efe-2027-01-05",
+  "date": "2027-01-05",
+  "title": "Strength",
+  "kind": "strength",
+  "phase": "Specific",
+  "detail": "Squats 4×6, RDL 3×8, lunges 3×24, push press 4×6, rows 4×8. Finisher: 50 thrusters",
+  "alt": "Backpack squats 4×15, single-leg RDL 3×10/leg, push-ups 4×max, backpack rows 4×12, wall sit 3×60s. Finisher: 50 backpack thrusters"
+ },
+ {
+  "id": "efe-2027-01-06",
+  "date": "2027-01-06",
+  "title": "Bouldering",
+  "kind": "bouldering",
+  "phase": "Specific",
+  "detail": "Normal session (keep it easy if a key session is next day)",
+  "alt": "45 min: 20 min easy jog, then 3 rounds: 60 s heavy carry, 15 backpack rows, 20 m backpack lunges, max bar/towel hang, 45 s plank"
+ },
+ {
+  "id": "efe-2027-01-07",
+  "date": "2027-01-07",
+  "title": "Hyrox circuit",
+  "kind": "hyrox",
+  "phase": "Specific",
+  "detail": "No Hyrox kit until 10 Jan – do the Home option (pushing a car in an empty car park is the best sled substitute). Gym version if you get access: 5 stations in race order (SkiErg, sled push, sled pull, burpee BJ, row), 1 km run before each",
+  "alt": "5 rounds – Rounds of: 1 km run, 30 backpack thrusters, 20 burpee broad jumps, 40 m backpack lunges, 60 s heavy carry"
+ },
+ {
+  "id": "efe-2027-01-08",
+  "date": "2027-01-08",
+  "title": "Rest",
+  "kind": "rest",
+  "phase": "Specific",
+  "detail": "Walk / mobility 10–15 min"
+ },
+ {
+  "id": "efe-2027-01-09",
+  "date": "2027-01-09",
+  "title": "Easy run",
+  "kind": "run",
+  "phase": "Specific",
+  "detail": "55–60 min easy"
+ },
+ {
+  "id": "efe-2027-01-10",
+  "date": "2027-01-10",
+  "title": "Partner session",
+  "kind": "hyrox",
+  "phase": "Specific",
+  "detail": "With your partner (move to Mon 11 Jan if the 10th doesn't work): 3 rounds of 1 km run together + wall balls 30 split in sets of 10 + lunges 40 m split 20/20. Practise switching fast",
+  "alt": "Same, at home with backpack",
+  "duo": true
+ },
+ {
+  "id": "efe-2027-01-11",
+  "date": "2027-01-11",
+  "title": "Intervals",
+  "kind": "run",
+  "phase": "Specific",
+  "detail": "4 × 2 km at race pace, 2 min rest"
+ },
+ {
+  "id": "efe-2027-01-12",
+  "date": "2027-01-12",
+  "title": "Strength",
+  "kind": "strength",
+  "phase": "Specific",
+  "detail": "Squats 3×6, RDL 3×8, lunges 3×20, push press 3×6 – keep it moderate before race sim. + 10 min on real kit: sled push 4 × 12.5 m at race weight + 30 wall balls",
+  "alt": "Backpack squats 4×15, single-leg RDL 3×10/leg, push-ups 4×max, backpack rows 4×12, wall sit 3×60s. Finisher: 40 backpack thrusters"
+ },
+ {
+  "id": "efe-2027-01-13",
+  "date": "2027-01-13",
+  "title": "Bouldering",
+  "kind": "bouldering",
+  "phase": "Specific",
+  "detail": "Normal session (keep it easy if a key session is next day)",
+  "alt": "45 min: 20 min easy jog, then 3 rounds: 60 s heavy carry, 15 backpack rows, 20 m backpack lunges, max bar/towel hang, 45 s plank"
+ },
+ {
+  "id": "efe-2027-01-14",
+  "date": "2027-01-14",
+  "title": "Hyrox circuit",
+  "kind": "hyrox",
+  "phase": "Specific",
+  "detail": "First circuit on real Hyrox kit – easy–moderate effort. 6 stations, 1 km run before each. Find your sled push/pull weights & pace, and learn the row/SkiErg damper settings",
+  "alt": "6 rounds – Rounds of: 1 km run, 30 backpack thrusters, 20 burpee broad jumps, 40 m backpack lunges, 60 s heavy carry"
+ },
+ {
+  "id": "efe-2027-01-15",
+  "date": "2027-01-15",
+  "title": "Rest",
+  "kind": "rest",
+  "phase": "Specific",
+  "detail": "Walk / mobility 10–15 min"
+ },
+ {
+  "id": "efe-2027-01-16",
+  "date": "2027-01-16",
+  "title": "Easy run",
+  "kind": "run",
+  "phase": "Specific",
+  "detail": "30–40 min very easy + 4 strides"
+ },
+ {
+  "id": "efe-2027-01-17",
+  "date": "2027-01-17",
+  "title": "Race sim with partner",
+  "kind": "hyrox",
+  "phase": "Specific",
+  "detail": "Full Hyrox simulation on real kit, doubles split. 8 × 1 km + all 8 stations at race weights. Time every run & station – use it to set your race-day split",
+  "alt": "If no kit: 8 × 1 km + home circuit stations, doubles split",
+  "duo": true
+ },
+ {
+  "id": "efe-2027-01-18",
+  "date": "2027-01-18",
+  "title": "Easy run",
+  "kind": "run",
+  "phase": "Specific",
+  "detail": "35 min recovery jog"
+ },
+ {
+  "id": "efe-2027-01-19",
+  "date": "2027-01-19",
+  "title": "Strength",
+  "kind": "strength",
+  "phase": "Specific",
+  "detail": "Squats 4×6, RDL 3×8, lunges 3×20, push press 4×6, rows 4×8. + 10 min on real kit: sled push 4 × 12.5 m + sled pull 2 × 12.5 m + 30 wall balls",
+  "alt": "Backpack squats 4×15, single-leg RDL 3×10/leg, push-ups 4×max, backpack rows 4×12, wall sit 3×60s. Finisher: 40 backpack thrusters"
+ },
+ {
+  "id": "efe-2027-01-20",
+  "date": "2027-01-20",
+  "title": "Bouldering",
+  "kind": "bouldering",
+  "phase": "Specific",
+  "detail": "Normal session (keep it easy if a key session is next day)",
+  "alt": "45 min: 20 min easy jog, then 3 rounds: 60 s heavy carry, 15 backpack rows, 20 m backpack lunges, max bar/towel hang, 45 s plank"
+ },
+ {
+  "id": "efe-2027-01-21",
+  "date": "2027-01-21",
+  "title": "Hyrox circuit",
+  "kind": "hyrox",
+  "phase": "Specific",
+  "detail": "Real kit: 6 stations, 1 km run before each – extra work on the weakest stations from race sim",
+  "alt": "6 rounds – Rounds of: 1 km run, 30 backpack thrusters, 20 burpee broad jumps, 40 m backpack lunges, 60 s heavy carry"
+ },
+ {
+  "id": "efe-2027-01-22",
+  "date": "2027-01-22",
+  "title": "Rest",
+  "kind": "rest",
+  "phase": "Specific",
+  "detail": "Walk / mobility 10–15 min"
+ },
+ {
+  "id": "efe-2027-01-23",
+  "date": "2027-01-23",
+  "title": "Easy run",
+  "kind": "run",
+  "phase": "Specific",
+  "detail": "55 min easy"
+ },
+ {
+  "id": "efe-2027-01-24",
+  "date": "2027-01-24",
+  "title": "Partner session",
+  "kind": "hyrox",
+  "phase": "Specific",
+  "detail": "Real kit with partner: practise your planned splits & changeovers on every station (swap every 10–15 wall balls / 20 m of sled). 4 rounds of 1 km + 2 stations",
+  "alt": "Same, at home with backpack",
+  "duo": true
+ },
+ {
+  "id": "efe-2027-01-25",
+  "date": "2027-01-25",
+  "title": "Intervals",
+  "kind": "run",
+  "phase": "Taper",
+  "detail": "5 × 1 km at race pace, 90 s rest"
+ },
+ {
+  "id": "efe-2027-01-26",
+  "date": "2027-01-26",
+  "title": "Strength",
+  "kind": "strength",
+  "phase": "Taper",
+  "detail": "Light: squats 3×5, RDL 2×6, push press 3×5 – no soreness",
+  "alt": "Backpack squats 4×15, single-leg RDL 3×10/leg, push-ups 4×max, backpack rows 4×12, wall sit 3×60s"
+ },
+ {
+  "id": "efe-2027-01-27",
+  "date": "2027-01-27",
+  "title": "Bouldering",
+  "kind": "bouldering",
+  "phase": "Taper",
+  "detail": "Normal session (keep it easy if a key session is next day)",
+  "alt": "Taper – 25 min light: 15 min easy jog + 2 rounds of 45 s carry, 10 rows, 30 s plank. Nothing that leaves you sore"
+ },
+ {
+  "id": "efe-2027-01-28",
+  "date": "2027-01-28",
+  "title": "Hyrox circuit",
+  "kind": "hyrox",
+  "phase": "Taper",
+  "detail": "Real kit, short taper: 3 stations only (sled push, wall balls + 1 more), 1 km run before each, race pace",
+  "alt": "3 rounds – Rounds of: 1 km run, 30 backpack thrusters, 20 burpee broad jumps, 40 m backpack lunges, 60 s heavy carry"
+ },
+ {
+  "id": "efe-2027-01-29",
+  "date": "2027-01-29",
+  "title": "Rest",
+  "kind": "rest",
+  "phase": "Taper",
+  "detail": "Walk / mobility 10–15 min"
+ },
+ {
+  "id": "efe-2027-01-30",
+  "date": "2027-01-30",
+  "title": "Easy run",
+  "kind": "run",
+  "phase": "Taper",
+  "detail": "40 min easy"
+ },
+ {
+  "id": "efe-2027-01-31",
+  "date": "2027-01-31",
+  "title": "Partner session (light)",
+  "kind": "hyrox",
+  "phase": "Taper",
+  "detail": "30 min: 2 rounds of 1 km + transitions practice. Agree final split plan",
+  "duo": true
+ },
+ {
+  "id": "efe-2027-02-01",
+  "date": "2027-02-01",
+  "title": "Intervals",
+  "kind": "run",
+  "phase": "Race week",
+  "detail": "Shakeout: 15 min easy + 3 × 1 km at race pace"
+ },
+ {
+  "id": "efe-2027-02-02",
+  "date": "2027-02-02",
+  "title": "Rest",
+  "kind": "rest",
+  "phase": "Race week",
+  "detail": "Full rest before race – sleep & eat well"
+ },
+ {
+  "id": "efe-2027-02-03",
+  "date": "2027-02-03",
+  "title": "Rest",
+  "kind": "rest",
+  "phase": "Race week",
+  "detail": "Full rest before race – sleep & eat well"
+ },
+ {
+  "id": "efe-2027-02-04",
+  "date": "2027-02-04",
+  "title": "Race day",
+  "kind": "race",
+  "phase": "Race week",
+  "detail": "Hyrox Men's Doubles. Eat a familiar breakfast 3 h before, warm up 15 min, start the first km controlled",
+  "duo": true
+ }
+]

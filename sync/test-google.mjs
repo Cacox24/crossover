@@ -1,5 +1,5 @@
 // Crossover: Google Health API (Fitbit) connection test
-// Run from the repo root:  node sync/test-google.mjs
+// Run from the repo root:  node sync/test-google.mjs   (Efe: PERSON=efe node sync/test-google.mjs)
 // Opens your browser once to sign in with Google, then saves a refresh token
 // to secrets/google_token.json (git-ignored). Never prints tokens.
 
@@ -15,7 +15,8 @@ const SCOPES = [
   "https://www.googleapis.com/auth/googlehealth.sleep.readonly",
 ];
 const BASE = "https://health.googleapis.com/v4/users/me/dataTypes";
-const TOKEN_FILE = "secrets/google_token.json";
+const TOKEN_DIR = process.env.PERSON === "efe" ? "secrets/efe" : "secrets";
+const TOKEN_FILE = `${TOKEN_DIR}/google_token.json`;
 mkdirSync("raw/fitbit", { recursive: true });
 const save = (n, d) => writeFileSync(`raw/fitbit/${n}`, JSON.stringify(d, null, 2));
 const ok = (m) => console.log(`✓ ${m}`);
@@ -78,7 +79,7 @@ if (existsSync(TOKEN_FILE)) {
   ok("reused saved Google sign-in");
 } else {
   const t = await signIn();
-  if (t.refresh_token) writeFileSync(TOKEN_FILE, JSON.stringify({ refresh_token: t.refresh_token }), { mode: 0o600 });
+  if (t.refresh_token) mkdirSync(TOKEN_DIR, { recursive: true }), writeFileSync(TOKEN_FILE, JSON.stringify({ refresh_token: t.refresh_token }), { mode: 0o600 });
   access = t.access_token;
   ok(`signed in (scopes granted: ${t.scope?.split(" ").length ?? "?"})`);
 }

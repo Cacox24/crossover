@@ -1,38 +1,53 @@
 import { existsSync, readFileSync } from "node:fs";
-// data/*.json → engine → public/data.json, plus public/data.fixture.json.
+// <data>/*.json → engine → public/<file> for each person (Can: data.json, Efe: data.efe.json), plus public/data.fixture.json.
 // Run: npx tsx sync/build.ts
 import type { Session, Night, Params } from "../engine/types";
 import params from "../engine/params.json";
 import { runEngine, type DataJson } from "../engine/index";
 import { generateFixture } from "../engine/fixture";
 import { dayKey } from "../engine/time";
-import { readJson, writeJson } from "./lib";
+import { readJsonOr, writeJson } from "./lib";
 import { statSync } from "node:fs";
+import { PEOPLE } from "../people";
+import type { Activity } from "../engine/hyrox";
 
-const profile = readJson<{ hrMax: number; timezone: string }>("data/profile.json");
-const sessions = readJson<Session[]>("data/sessions.json");
-const nights = readJson<Night[]>("data/nights.json");
-const tz = profile.timezone;
-const today = dayKey(Date.now(), tz);
+const ACTIVITY_DAYS = 120; // the Hyrox page needs the plan period, not the whole history
+const DEFAULT_TZ = "Europe/London";
+let tz = DEFAULT_TZ, today = dayKey(Date.now(), DEFAULT_TZ);
 
-const t0 = performance.now();
-const data = runEngine({ sessions, nights, hrMax: profile.hrMax, tz, today, params: params as Params });
-const ms = performance.now() - t0;
-// Bouldering grades aren't recorded by either device: climbs.json is a hand log, { "2026-11-10": { "V3": 4, "V4": 1 } }.
-const climbs = existsSync("climbs.json") ? JSON.parse(readFileSync("climbs.json", "utf8")) : {};
-// How well you played (football, tennis) isn't recorded by either device: ratings.json is a hand log, { "<session id>": 7 }.
-const ratings = existsSync("ratings.json") ? JSON.parse(readFileSync("ratings.json", "utf8")) : {};
-writeJson("public/data.json", { ...data, climbs, ratings, generatedAt: new Date().toISOString() });
+const skip = (process.env.SKIP_PEOPLE ?? "").split(",");
+for (const P of PEOPLE.filter((x) => !skip.includes(x.id))) {
+  const profile = readJsonOr<{ hrMax?: number; timezone?: string }>(`${P.data}/profile.json`, {});
+  const sessions = readJsonOr<Session[]>(`${P.data}/sessions.json`, []);
+  const nights = readJsonOr<Night[]>(`${P.data}/nights.json`, []);
+  const activities = readJsonOr<Activity[]>(`${P.data}/activities.json`, []);
+  tz = profile.timezone ?? DEFAULT_TZ;
+  today = dayKey(Date.now(), tz);
+  const hrMax = profile.hrMax ?? (params as Params).hrmax_default; // [assumption] until a device gives one
+
+  const t0 = performance.now();
+  const data = runEngine({ sessions, nights, hrMax, tz, today, params: params as Params });
+  const ms = performance.now() - t0;
+  // Hand logs are Can's (Can's session ids). Bouldering grades: climbs.json, { "2026-11-10": { "V3": 4 } }.
+  // How well you played (football, tennis): ratings.json, { "<session id>": 7 }.
+  const own = P.id === "can";
+  const climbs = own && existsSync("climbs.json") ? JSON.parse(readFileSync("climbs.json", "utf8")) : {};
+  const ratings = own && existsSync("ratings.json") ? JSON.parse(readFileSync("ratings.json", "utf8")) : {};
+  const since = new Date(Date.now() - ACTIVITY_DAYS * 864e5).toISOString();
+  writeJson(`public/${P.file}`, {
+    ...data, climbs, ratings, person: P.id, hasData: sessions.length > 0,
+    activities: activities.filter((a) => a.start >= since), generatedAt: new Date().toISOString(),
+  });
+  report(P.name, `public/${P.file}`, data, ms);
+}
 
 const fx = generateFixture(today);
 const fxData = runEngine({ ...fx, hrMax: 195, tz, today, params: params as Params });
 writeJson("public/data.fixture.json", fxData);
 
-report("real", data, ms);
-report("fixture", fxData);
+report("fixture", "public/data.fixture.json", fxData);
 
-function report(label: string, d: DataJson, ms?: number) {
-  const file = label === "real" ? "public/data.json" : "public/data.fixture.json";
+function report(label: string, file: string, d: DataJson, ms?: number) {
   console.log(`\n=== ${label}: ${file} (${Math.round(statSync(file).size / 1024)} KB${ms ? `, engine ${Math.round(ms)} ms` : ""}) ===`);
   console.log(`synced ${d.synced}  HRmax ${d.hrMax}  c ${d.c.value}${d.c.fitted ? " (fitted)" : " (default)"}`);
   const m: Record<string, number> = {};

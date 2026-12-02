@@ -38,6 +38,9 @@ export interface DataJson {
   nights: Night[];
   generatedAt?: string;
   ratings?: Record<string, number>;                               // session id → your 1–10 rating, from ratings.json
+  person?: "can" | "efe";                                          // set by sync/build.ts
+  hasData?: boolean;                                               // false until the person's device has synced
+  activities?: import("./hyrox").Activity[];                       // last 120 days, for the Hyrox page
   climbs?: Record<string, Record<string, number>>;                 // day → { "V3": 4, ... } from climbs.json (added by sync/build.ts)                                             // set by sync/build.ts                                                  // last 60 days: sleep, HRV, resting HR
 }
 

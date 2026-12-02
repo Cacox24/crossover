@@ -114,6 +114,7 @@ fully replace running.
 | Garmin `strength_training`; Fitbit `WEIGHTLIFTING`, `STRENGTH_TRAINING` | Gym |
 | Garmin `cycling`, `e_bike_fitness`, `hiking`; Fitbit `BIKING`, `ELECTRIC_BIKE`, `HIKING`, `SWIMMING` | Other (endurance) |
 | Garmin `basketball`, `paddelball`, `jump_rope`; Fitbit `RACKET_SPORTS`, `VOLLEYBALL_BEACH` | Other (court) |
+| Garmin `hiit`, `indoor_cardio`, `hyrox`, `indoor_rowing`; Fitbit `HIGH_INTENSITY_INTERVAL_TRAINING`, `HIIT`, `INTERVAL_TRAINING`, `CIRCUIT_TRAINING`, `CROSSFIT`, `BOOTCAMP`, `ROWING_MACHINE`, `WORKOUT` | Other (endurance), flagged Hyrox-style for §13 |
 | Walking (both), `breathwork`, anything else | Excluded |
 
 ### 2.3 Daily recovery signals (Fitbit, worn at night)
@@ -683,6 +684,36 @@ and starting values; my own data checks them.
 ```
 
 ---
+
+## 13. Hyrox (men's doubles, Toulouse, 4 Feb 2027)
+
+Two athletes (Can, Efe), each with their own sync, data file and plan (`hyrox/can.json`, `hyrox/efe.json`).
+Code: `engine/hyrox.ts`. Parameters: `hyrox` in `engine/params.json`.
+
+### 13.1 Plan matching
+
+- A plan item is done when a recorded activity on the **same local day** has a category the item's kind accepts
+  and lasted at least `match_min_minutes` (15) [assumption].
+- Kinds → accepted categories: run → run; strength → gym, Hyrox-style; hyrox (stations, circuits, sims) → Hyrox-style, gym, run;
+  bouldering → bouldering; football → football; race → anything.
+- Items with the fewest accepted categories pick first, longest activity first, each activity used once.
+- A hand tick (true / false) overrides the device both ways. Rest items don't count; optional items count only when done.
+- Recorded activities no plan item claimed are shown as extras on that day.
+
+### 13.2 Hyrox fitness
+
+`HyroxFit = Σ_c w_c × fitIndex_c / Σ_c w_c`, with `w` = engine 0.5, legs 0.3, pull 0.15, speed 0.05 [assumption:
+8 km of running is about half the race; sled, lunges and wall balls load legs; sled pull, row, ski and carry load pull & grip].
+Share built by each sport: `Σ_c w_c × fitIndex_c × fitBySport_c(s)`, normalised to 1.
+
+### 13.3 Daily squats + push-ups
+
+Done when ticked, or when a device strength session that day contains every exercise of one group in
+`daily_exercises` (Garmin categories `SQUAT` + `PUSH_UP`).
+
+### 13.4 No device yet
+
+`hrrest_default` (60 bpm) and `hrmax_default` (190 bpm) [assumption] stand in until a person's devices supply them.
 
 ## Sources
 

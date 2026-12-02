@@ -23,6 +23,8 @@
     "engine",
     "sync/**/*.ts",
     "app",
-    "vite.config.ts"
+    "vite.config.ts",
+    "people.ts",
+    "api"
   ]
 }

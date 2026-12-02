@@ -6,7 +6,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "sync": "tsx sync/garmin.ts && tsx sync/google.ts && tsx sync/normalise.ts && tsx sync/build.ts",
+    "sync": "tsx sync/all.ts",
     "sync:garmin": "tsx sync/garmin.ts",
     "sync:google": "tsx sync/google.ts",
     "sync:normalise": "tsx sync/normalise.ts",

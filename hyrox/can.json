@@ -1,0 +1,515 @@
+[
+ {
+  "id": "can-2026-11-30",
+  "date": "2026-11-30",
+  "title": "Stations",
+  "kind": "hyrox",
+  "phase": "Base",
+  "detail": "Sled push and pull, wall balls, lunges at race weights. Technique"
+ },
+ {
+  "id": "can-2026-12-01",
+  "date": "2026-12-01",
+  "title": "Intervals",
+  "kind": "run",
+  "phase": "Base",
+  "detail": "6 × 1 km at 5:30/km, 90 s easy between"
+ },
+ {
+  "id": "can-2026-12-02",
+  "date": "2026-12-02",
+  "title": "Strength",
+  "kind": "strength",
+  "phase": "Base",
+  "detail": "Squats, deadlifts, rows"
+ },
+ {
+  "id": "can-2026-12-03",
+  "date": "2026-12-03",
+  "title": "Easy run",
+  "kind": "run",
+  "phase": "Base",
+  "detail": "40 min easy"
+ },
+ {
+  "id": "can-2026-12-04",
+  "date": "2026-12-04",
+  "title": "Rest",
+  "kind": "rest",
+  "phase": "Base"
+ },
+ {
+  "id": "can-2026-12-05",
+  "date": "2026-12-05",
+  "title": "Doubles with Efe",
+  "kind": "hyrox",
+  "phase": "Base",
+  "detail": "4 × (1 km run + 1 station), swap halfway through each station like race day",
+  "duo": true
+ },
+ {
+  "id": "can-2026-12-06",
+  "date": "2026-12-06",
+  "title": "Football",
+  "kind": "football",
+  "phase": "Base"
+ },
+ {
+  "id": "can-2026-12-07",
+  "date": "2026-12-07",
+  "title": "Stations",
+  "kind": "hyrox",
+  "phase": "Base",
+  "detail": "Sled push and pull, wall balls, lunges at race weights. Technique"
+ },
+ {
+  "id": "can-2026-12-08",
+  "date": "2026-12-08",
+  "title": "Intervals",
+  "kind": "run",
+  "phase": "Base",
+  "detail": "6 × 1 km at 5:30/km, 90 s easy between"
+ },
+ {
+  "id": "can-2026-12-09",
+  "date": "2026-12-09",
+  "title": "Strength",
+  "kind": "strength",
+  "phase": "Base",
+  "detail": "Squats, deadlifts, rows"
+ },
+ {
+  "id": "can-2026-12-10",
+  "date": "2026-12-10",
+  "title": "Break",
+  "kind": "rest",
+  "phase": "Break",
+  "detail": "No training. Walks are fine"
+ },
+ {
+  "id": "can-2026-12-11",
+  "date": "2026-12-11",
+  "title": "Break",
+  "kind": "rest",
+  "phase": "Break",
+  "detail": "No training. Walks are fine"
+ },
+ {
+  "id": "can-2026-12-12",
+  "date": "2026-12-12",
+  "title": "Break",
+  "kind": "rest",
+  "phase": "Break",
+  "detail": "No training. Walks are fine"
+ },
+ {
+  "id": "can-2026-12-13",
+  "date": "2026-12-13",
+  "title": "Break",
+  "kind": "rest",
+  "phase": "Break",
+  "detail": "No training. Walks are fine"
+ },
+ {
+  "id": "can-2026-12-14",
+  "date": "2026-12-14",
+  "title": "Break",
+  "kind": "rest",
+  "phase": "Break",
+  "detail": "No training. Walks are fine"
+ },
+ {
+  "id": "can-2026-12-15",
+  "date": "2026-12-15",
+  "title": "Break",
+  "kind": "rest",
+  "phase": "Break",
+  "detail": "No training. Walks are fine"
+ },
+ {
+  "id": "can-2026-12-16",
+  "date": "2026-12-16",
+  "title": "Break",
+  "kind": "rest",
+  "phase": "Break",
+  "detail": "No training. Walks are fine"
+ },
+ {
+  "id": "can-2026-12-17",
+  "date": "2026-12-17",
+  "title": "Break",
+  "kind": "rest",
+  "phase": "Break",
+  "detail": "No training. Walks are fine"
+ },
+ {
+  "id": "can-2026-12-18",
+  "date": "2026-12-18",
+  "title": "Break",
+  "kind": "rest",
+  "phase": "Break",
+  "detail": "No training. Walks are fine"
+ },
+ {
+  "id": "can-2026-12-19",
+  "date": "2026-12-19",
+  "title": "Break",
+  "kind": "rest",
+  "phase": "Break",
+  "detail": "No training. Walks are fine"
+ },
+ {
+  "id": "can-2026-12-20",
+  "date": "2026-12-20",
+  "title": "Break",
+  "kind": "rest",
+  "phase": "Break",
+  "detail": "No training. Walks are fine"
+ },
+ {
+  "id": "can-2026-12-21",
+  "date": "2026-12-21",
+  "title": "Break",
+  "kind": "rest",
+  "phase": "Break",
+  "detail": "No training. Walks are fine"
+ },
+ {
+  "id": "can-2026-12-22",
+  "date": "2026-12-22",
+  "title": "Break",
+  "kind": "rest",
+  "phase": "Break",
+  "detail": "No training. Walks are fine"
+ },
+ {
+  "id": "can-2026-12-23",
+  "date": "2026-12-23",
+  "title": "Break",
+  "kind": "rest",
+  "phase": "Break",
+  "detail": "No training. Walks are fine"
+ },
+ {
+  "id": "can-2026-12-24",
+  "date": "2026-12-24",
+  "title": "Break",
+  "kind": "rest",
+  "phase": "Break",
+  "detail": "No training. Walks are fine"
+ },
+ {
+  "id": "can-2026-12-25",
+  "date": "2026-12-25",
+  "title": "Break",
+  "kind": "rest",
+  "phase": "Break",
+  "detail": "No training. Walks are fine"
+ },
+ {
+  "id": "can-2026-12-26",
+  "date": "2026-12-26",
+  "title": "Easy run",
+  "kind": "run",
+  "phase": "Run block",
+  "detail": "Easy first run back"
+ },
+ {
+  "id": "can-2026-12-27",
+  "date": "2026-12-27",
+  "title": "Rest",
+  "kind": "rest",
+  "phase": "Run block"
+ },
+ {
+  "id": "can-2026-12-28",
+  "date": "2026-12-28",
+  "title": "Easy run",
+  "kind": "run",
+  "phase": "Run block"
+ },
+ {
+  "id": "can-2026-12-29",
+  "date": "2026-12-29",
+  "title": "Intervals",
+  "kind": "run",
+  "phase": "Run block",
+  "detail": "8 × 1 km at 5:25/km"
+ },
+ {
+  "id": "can-2026-12-30",
+  "date": "2026-12-30",
+  "title": "Rest",
+  "kind": "rest",
+  "phase": "Run block"
+ },
+ {
+  "id": "can-2026-12-31",
+  "date": "2026-12-31",
+  "title": "Tempo run",
+  "kind": "run",
+  "phase": "Run block"
+ },
+ {
+  "id": "can-2027-01-01",
+  "date": "2027-01-01",
+  "title": "Easy run + strides",
+  "kind": "run",
+  "phase": "Run block"
+ },
+ {
+  "id": "can-2027-01-02",
+  "date": "2027-01-02",
+  "title": "Long run",
+  "kind": "run",
+  "phase": "Run block"
+ },
+ {
+  "id": "can-2027-01-03",
+  "date": "2027-01-03",
+  "title": "Football or rest",
+  "kind": "football",
+  "phase": "Run block",
+  "optional": true
+ },
+ {
+  "id": "can-2027-01-04",
+  "date": "2027-01-04",
+  "title": "Easy run",
+  "kind": "run",
+  "phase": "Run block"
+ },
+ {
+  "id": "can-2027-01-05",
+  "date": "2027-01-05",
+  "title": "Intervals",
+  "kind": "run",
+  "phase": "Run block",
+  "detail": "8 × 1 km at 5:25/km"
+ },
+ {
+  "id": "can-2027-01-06",
+  "date": "2027-01-06",
+  "title": "Rest",
+  "kind": "rest",
+  "phase": "Run block"
+ },
+ {
+  "id": "can-2027-01-07",
+  "date": "2027-01-07",
+  "title": "Tempo run",
+  "kind": "run",
+  "phase": "Run block"
+ },
+ {
+  "id": "can-2027-01-08",
+  "date": "2027-01-08",
+  "title": "Easy run + strides",
+  "kind": "run",
+  "phase": "Run block"
+ },
+ {
+  "id": "can-2027-01-09",
+  "date": "2027-01-09",
+  "title": "Long run",
+  "kind": "run",
+  "phase": "Run block"
+ },
+ {
+  "id": "can-2027-01-10",
+  "date": "2027-01-10",
+  "title": "Football or rest",
+  "kind": "football",
+  "phase": "Run block",
+  "optional": true
+ },
+ {
+  "id": "can-2027-01-11",
+  "date": "2027-01-11",
+  "title": "Stations",
+  "kind": "hyrox",
+  "phase": "Hyrox build"
+ },
+ {
+  "id": "can-2027-01-12",
+  "date": "2027-01-12",
+  "title": "Intervals",
+  "kind": "run",
+  "phase": "Hyrox build"
+ },
+ {
+  "id": "can-2027-01-13",
+  "date": "2027-01-13",
+  "title": "Strength",
+  "kind": "strength",
+  "phase": "Hyrox build"
+ },
+ {
+  "id": "can-2027-01-14",
+  "date": "2027-01-14",
+  "title": "Compromised run",
+  "kind": "hyrox",
+  "phase": "Hyrox build",
+  "detail": "1 km run → 1 station, repeated"
+ },
+ {
+  "id": "can-2027-01-15",
+  "date": "2027-01-15",
+  "title": "Rest",
+  "kind": "rest",
+  "phase": "Hyrox build"
+ },
+ {
+  "id": "can-2027-01-16",
+  "date": "2027-01-16",
+  "title": "Half race sim with Efe",
+  "kind": "hyrox",
+  "phase": "Hyrox build",
+  "duo": true
+ },
+ {
+  "id": "can-2027-01-17",
+  "date": "2027-01-17",
+  "title": "Easy run",
+  "kind": "run",
+  "phase": "Hyrox build",
+  "detail": "45 min easy"
+ },
+ {
+  "id": "can-2027-01-18",
+  "date": "2027-01-18",
+  "title": "Stations",
+  "kind": "hyrox",
+  "phase": "Hyrox build"
+ },
+ {
+  "id": "can-2027-01-19",
+  "date": "2027-01-19",
+  "title": "Intervals",
+  "kind": "run",
+  "phase": "Hyrox build"
+ },
+ {
+  "id": "can-2027-01-20",
+  "date": "2027-01-20",
+  "title": "Strength",
+  "kind": "strength",
+  "phase": "Hyrox build"
+ },
+ {
+  "id": "can-2027-01-21",
+  "date": "2027-01-21",
+  "title": "Compromised run",
+  "kind": "hyrox",
+  "phase": "Hyrox build",
+  "detail": "1 km run → 1 station, repeated"
+ },
+ {
+  "id": "can-2027-01-22",
+  "date": "2027-01-22",
+  "title": "Rest",
+  "kind": "rest",
+  "phase": "Hyrox build"
+ },
+ {
+  "id": "can-2027-01-23",
+  "date": "2027-01-23",
+  "title": "Full race sim with Efe",
+  "kind": "hyrox",
+  "phase": "Hyrox build",
+  "detail": "All 8 runs and 8 stations. Set pacing and swap strategy",
+  "duo": true
+ },
+ {
+  "id": "can-2027-01-24",
+  "date": "2027-01-24",
+  "title": "Easy run",
+  "kind": "run",
+  "phase": "Hyrox build",
+  "detail": "45 min easy"
+ },
+ {
+  "id": "can-2027-01-25",
+  "date": "2027-01-25",
+  "title": "Stations",
+  "kind": "hyrox",
+  "phase": "Hyrox build",
+  "detail": "Lighter"
+ },
+ {
+  "id": "can-2027-01-26",
+  "date": "2027-01-26",
+  "title": "Intervals",
+  "kind": "run",
+  "phase": "Hyrox build",
+  "detail": "Lighter"
+ },
+ {
+  "id": "can-2027-01-27",
+  "date": "2027-01-27",
+  "title": "Strength",
+  "kind": "strength",
+  "phase": "Hyrox build",
+  "detail": "Lighter"
+ },
+ {
+  "id": "can-2027-01-28",
+  "date": "2027-01-28",
+  "title": "Compromised run",
+  "kind": "hyrox",
+  "phase": "Hyrox build",
+  "detail": "1 km run → 1 station, repeated. Lighter"
+ },
+ {
+  "id": "can-2027-01-29",
+  "date": "2027-01-29",
+  "title": "Rest",
+  "kind": "rest",
+  "phase": "Hyrox build"
+ },
+ {
+  "id": "can-2027-01-30",
+  "date": "2027-01-30",
+  "title": "Short sharpener",
+  "kind": "run",
+  "phase": "Hyrox build"
+ },
+ {
+  "id": "can-2027-01-31",
+  "date": "2027-01-31",
+  "title": "Easy run",
+  "kind": "run",
+  "phase": "Hyrox build"
+ },
+ {
+  "id": "can-2027-02-01",
+  "date": "2027-02-01",
+  "title": "Easy run",
+  "kind": "run",
+  "phase": "Taper"
+ },
+ {
+  "id": "can-2027-02-02",
+  "date": "2027-02-02",
+  "title": "Openers",
+  "kind": "run",
+  "phase": "Taper",
+  "detail": "A few short fast efforts"
+ },
+ {
+  "id": "can-2027-02-03",
+  "date": "2027-02-03",
+  "title": "Rest and travel",
+  "kind": "rest",
+  "phase": "Taper"
+ },
+ {
+  "id": "can-2027-02-04",
+  "date": "2027-02-04",
+  "title": "Race day · Toulouse",
+  "kind": "race",
+  "phase": "Taper",
+  "detail": "First km easier than feels right. Split stations to strengths, quick swaps",
+  "duo": true
+ }
+]

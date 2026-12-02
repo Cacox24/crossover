@@ -1,6 +1,6 @@
 // App shell: centred top bar, sources menu, quiet crossfade between pages.
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowsClockwise, Warning, X } from "@phosphor-icons/react";
+import { ArrowsClockwise, Check, Warning, X } from "@phosphor-icons/react";
 import { useDataState, useReload } from "./data";
 import { dayMonth, DASH } from "./format";
 import { FatigueDefs } from "./components/fatigue";
@@ -8,11 +8,15 @@ import { NowPage } from "./pages/Now";
 import { ProgressionPage } from "./pages/Progression";
 import { GoalsPage } from "./pages/Goals";
 import { KitPage } from "./pages/Kit";
+import { HyroxPage } from "./pages/Hyrox";
 import { WhatIfProvider } from "./whatif/store";
+import { usePerson } from "./person";
+import { useDaily, todayLocal } from "./hyrox/model";
+import { PEOPLE, person as personOf } from "../people";
 import "./shell.css";
 import "./mobile.css";
 
-const ROUTES = { progression: "Progression", now: "Now", goals: "Goals" } as const;
+const ROUTES = { progression: "Progression", now: "Now", goals: "Goals", hyrox: "Hyrox" } as const;
 type Route = keyof typeof ROUTES | "kit";
 const START: Route = "progression";
 
@@ -51,11 +55,14 @@ function usePresence(open: boolean, ms: number) {
 export function App() {
   const [route, leaving] = useRoute();
   const state = useDataState();
+  const [who] = usePerson();
 
   let body: ReactNode;
   if (state.status === "loading") body = null;
   else if (state.status === "error") body = <p className="t-label muted"><Warning size={16} aria-label="Error" /> {DASH}</p>;
-  else body = <WhatIfProvider synced={state.data.synced}>{route === "now" ? <NowPage /> : route === "progression" ? <ProgressionPage /> : route === "goals" ? <GoalsPage /> : <KitPage />}</WhatIfProvider>;
+  else if (route === "hyrox") body = <HyroxPage />;
+  else if (state.data.hasData === false) body = <NoData name={personOf(who).name} />;
+  else body = <WhatIfProvider key={who} synced={state.data.synced}>{route === "now" ? <NowPage /> : route === "progression" ? <ProgressionPage /> : route === "goals" ? <GoalsPage /> : <KitPage />}</WhatIfProvider>;
 
   return (
     <>
@@ -71,21 +78,54 @@ export function App() {
             ))}
           </nav>
           <div className="topbar-right">
+            <PersonToggle />
+            <DailyPill />
             {state.status === "ready" && <Sources synced={state.data.synced} generatedAt={state.data.generatedAt} />}
           </div>
         </div>
       </header>
       <main className="container main">
-        <div key={route} className={`page ${leaving ? "is-leaving" : ""}`}>{body}</div>
+        <div key={`${route}-${who}`} className={`page ${leaving ? "is-leaving" : ""}`}>{body}</div>
       </main>
     </>
   );
 }
 
-const DEVICES = [
-  { name: "Garmin", model: "Forerunner", img: "devices/garmin.png", detail: "Running · gym · history" },
-  { name: "Fitbit", model: "Air", img: "devices/fitbit.png", detail: "Football · climbing · sleep · HRV" },
-];
+/** Can / Efe. The whole app follows the selected person; Hyrox shows both. */
+function PersonToggle() {
+  const [who, setWho] = usePerson();
+  return (
+    <div className="who-toggle" role="radiogroup" aria-label="Person">
+      {PEOPLE.map((p) => (
+        <button key={p.id} type="button" role="radio" aria-checked={who === p.id} className={who === p.id ? "is-on" : ""} onClick={() => setWho(p.id)}>{p.name}</button>
+      ))}
+    </div>
+  );
+}
+
+/** Today's squats + push-ups for the selected person. Tap to tick. */
+function DailyPill() {
+  const [who] = usePerson();
+  const { status, toggle } = useDaily(who);
+  const today = todayLocal();
+  const done = status(today).done;
+  return (
+    <button type="button" className={`daily-pill ${done ? "is-done" : ""}`} onClick={() => toggle(today)} aria-pressed={done} title="Squats + push-ups">
+      <span className="daily-mark" aria-hidden>{done && <Check size={11} weight="bold" />}</span>
+      <span className="daily-text">Daily</span>
+    </button>
+  );
+}
+
+function NoData({ name }: { name: string }) {
+  return (
+    <div className="nodata">
+      <span className="t-eyebrow">{name}</span>
+      <h1 className="t-title">No device synced</h1>
+      <a className="nodata-link t-label" href="#hyrox">Hyrox</a>
+    </div>
+  );
+}
 
 type SyncState = "idle" | "starting" | "running" | "deploying" | "done" | "current" | "cooldown" | "error" | "unavailable";
 const SYNC_TEXT: Record<SyncState, string> = {
@@ -140,6 +180,8 @@ function ago(iso?: string) {
 }
 
 function Sources({ synced, generatedAt }: { synced: string; generatedAt?: string }) {
+  const [who] = usePerson();
+  const DEVICES = personOf(who).devices;
   const [open, setOpen] = useState(false);
   const pop = usePresence(open, 220);
   const ref = useRef<HTMLDivElement>(null);
@@ -163,6 +205,12 @@ function Sources({ synced, generatedAt }: { synced: string; generatedAt?: string
       </button>
       {pop.mounted && (
         <div className={`sources-pop ${pop.closing ? "is-closing" : ""}`} role="dialog" aria-label="Sources">
+          {!DEVICES.length && (
+            <div className="src-row">
+              <span className="src-icon" />
+              <span className="src-meta"><span className="t-label">No device</span><span className="t-small faint">{personOf(who).name}</span></span>
+            </div>
+          )}
           {DEVICES.map((d) => (
             <div key={d.name} className="src-row">
               <span className="src-icon"><img className="dev-img" src={d.img} alt="" /></span>

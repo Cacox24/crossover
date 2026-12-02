@@ -1,12 +1,14 @@
-// raw/ → data/sessions.json (Session[]) + data/nights.json (Night[]) + data/profile.json
+// <raw>/ → <data>/sessions.json (Session[]) + nights.json (Night[]) + profile.json + activities.json, per person (PERSON=can|efe).
+// A source with no raw files (no device connected) is treated as empty.
 // BUILD_PLAN §3, PROGRESSION_LOGIC §2.1, §2.2b, §2.5.
 // Run: npx tsx sync/normalise.ts
 import type { Session, Night, GymSet } from "../engine/types";
 import params from "../engine/params.json";
 import { deriveHrMax } from "../engine/hrmax";
 import { existsSync } from "node:fs";
-import { readJson, writeJson, stripGps } from "./lib";
-import { mapGarmin, mapFitbit, MIN_SESSION_MIN, type Mapped } from "./mapping";
+import { readJsonOr, writeJson, stripGps, P } from "./lib";
+import { mapGarmin, mapFitbit, isHyroxLike, MIN_SESSION_MIN, type Mapped } from "./mapping";
+import type { Activity } from "../engine/hyrox";
 import type { GarminActivity } from "./garmin";
 
 const round1 = (x: number) => Math.round(x * 10) / 10;
@@ -15,10 +17,10 @@ const excluded: Record<string, number> = {};
 const exclude = (src: string, type: string) => { const k = `${src}:${type}`; excluded[k] = (excluded[k] ?? 0) + 1; };
 let tooShort = 0;
 
-interface Candidate { session: Session; startMs: number; endMs: number }
+interface Candidate { session: Session; startMs: number; endMs: number; type: string; exercises?: string[] }
 
 // --- Garmin -------------------------------------------------------------------
-const garmin = readJson<GarminActivity[]>("raw/garmin/activities_all.json");
+const garmin = readJsonOr<GarminActivity[]>(`${P.raw}/garmin/activities_all.json`, []);
 const garminIntervals = garmin.map((a) => ({ id: a.activityId, startMs: a.beginTimestamp, endMs: a.beginTimestamp + (a.elapsedS ?? a.durationS) * 1000 }));
 
 function gymSets(a: GarminActivity): GymSet[] {
@@ -46,7 +48,8 @@ for (const a of garmin) {
   if (m.sport === "running") { s.distanceM = a.distanceM && Math.round(a.distanceM); s.elevGainM = a.elevGainM; }
   if ((m.sport === "football" || m.sport === "tennis") && a.distanceM) s.distanceM = Math.round(a.distanceM);
   if (m.sport === "gym") s.sets = gymSets(a);
-  garminSessions.push({ session: s, startMs: a.beginTimestamp, endMs: a.beginTimestamp + (a.elapsedS ?? a.durationS) * 1000 });
+  garminSessions.push({ session: s, startMs: a.beginTimestamp, endMs: a.beginTimestamp + (a.elapsedS ?? a.durationS) * 1000, type: a.typeKey,
+    exercises: a.summarizedExerciseSets?.map((x) => x.category).filter(Boolean) });
 }
 
 function sportOf(m: Mapped): Pick<Session, "sport" | "otherKind"> {
@@ -54,8 +57,8 @@ function sportOf(m: Mapped): Pick<Session, "sport" | "otherKind"> {
 }
 
 // --- Fitbit -------------------------------------------------------------------
-const exercise = readJson<any[]>("raw/fitbit/exercise_all.json");
-const hrBySession = readJson<Record<string, [string, number][]>>("raw/fitbit/exercise_hr.json");
+const exercise = readJsonOr<any[]>(`${P.raw}/fitbit/exercise_all.json`, []);
+const hrBySession = readJsonOr<Record<string, [string, number][]>>(`${P.raw}/fitbit/exercise_hr.json`, {});
 const parseDur = (d?: string) => (d ? Number(d.replace("s", "")) : undefined);
 
 const overlap = (a: { startMs: number; endMs: number }, b: { startMs: number; endMs: number }) =>
@@ -89,14 +92,14 @@ for (const p of exercise) {
     const mm = Number(e.metricsSummary?.distanceMillimeters);
     if (mm) s.distanceM = Math.round(mm / 1000);
   }
-  fitbitSessions.push({ session: s, startMs, endMs });
+  fitbitSessions.push({ session: s, startMs, endMs, type: e.exerciseType });
 }
 
 const sessions = stripGps([...garminSessions, ...fitbitSessions].map((c) => c.session))
   .sort((a, b) => a.start.localeCompare(b.start));
 
 // Optional check-ins (BUILD_PLAN §5.5): checkins.json = { "<session id>": { rpe?, topGrade? } }
-const checkins = existsSync("checkins.json") ? readJson<Record<string, { rpe?: number; topGrade?: number }>>("checkins.json") : {};
+const checkins = P.id === "can" ? readJsonOr<Record<string, { rpe?: number; topGrade?: number }>>("checkins.json", {}) : {};
 let nCheckins = 0;
 for (const s of sessions) { const c = checkins[s.id]; if (c) { Object.assign(s, c); nCheckins++; } }
 
@@ -110,7 +113,7 @@ const localDate = (iso: string, offset?: string) =>
 const nights = new Map<string, Night>();
 const night = (date: string) => nights.get(date) ?? nights.set(date, { date }).get(date)!;
 
-for (const p of readJson<any[]>("raw/fitbit/sleep_all.json")) {
+for (const p of readJsonOr<any[]>(`${P.raw}/fitbit/sleep_all.json`, [])) {
   const sl = p.sleep;
   const asleepMin = Number(sl.summary?.minutesAsleep);
   const main = sl.metadata?.mainSleep ?? asleepMin >= 180;
@@ -118,12 +121,12 @@ for (const p of readJson<any[]>("raw/fitbit/sleep_all.json")) {
   const n = night(localDate(sl.interval.endTime, sl.interval.endUtcOffset));
   n.sleepH = round1((n.sleepH ?? 0) + asleepMin / 60);
 }
-for (const p of readJson<any[]>("raw/fitbit/daily-resting-heart-rate_all.json")) {
+for (const p of readJsonOr<any[]>(`${P.raw}/fitbit/daily-resting-heart-rate_all.json`, [])) {
   const r = p.dailyRestingHeartRate;
   const bpm = Number(r?.beatsPerMinute);
   if (bpm) night(ymd(r.date)).rhr = bpm;
 }
-for (const p of readJson<any[]>("raw/fitbit/daily-heart-rate-variability_all.json")) {
+for (const p of readJsonOr<any[]>(`${P.raw}/fitbit/daily-heart-rate-variability_all.json`, [])) {
   const h = p.dailyHeartRateVariability;
   if (h?.averageHeartRateVariabilityMilliseconds) night(ymd(h.date)).rmssd = h.averageHeartRateVariabilityMilliseconds;
 }
@@ -132,9 +135,21 @@ const nightList = [...nights.values()].sort((a, b) => a.date.localeCompare(b.dat
 // --- HRmax --------------------------------------------------------------------
 const hrMax = deriveHrMax(sessions);
 
-writeJson("data/sessions.json", sessions);
-writeJson("data/nights.json", nightList, true);
-writeJson("data/profile.json", { hrMax: hrMax?.hrMax, hrMaxFrom: hrMax, timezone: TIMEZONE }, true);
+// Light activity list for the Hyrox page: what was done when, plus gym exercise names (daily squats + push-ups).
+const activities: Activity[] = [...garminSessions, ...fitbitSessions]
+  .map((c) => ({
+    start: c.session.start, durationMin: c.session.durationMin, sport: c.session.sport,
+    hyrox: isHyroxLike(c.type) || undefined,
+    km: c.session.distanceM ? Math.round(c.session.distanceM / 10) / 100 : undefined,
+    exercises: c.exercises?.length ? [...new Set(c.exercises)] : undefined,
+  }))
+  .sort((a, b) => a.start.localeCompare(b.start));
+
+writeJson(`${P.data}/sessions.json`, sessions);
+writeJson(`${P.data}/nights.json`, nightList, true);
+writeJson(`${P.data}/profile.json`, { hrMax: hrMax?.hrMax, hrMaxFrom: hrMax, timezone: TIMEZONE }, true);
+writeJson(`${P.data}/activities.json`, stripGps(activities));
+console.log(`\n=== ${P.name} ===`);
 
 // --- Report -------------------------------------------------------------------
 const cols = ["running", "football", "tennis", "bouldering", "gym", "other"] as const;

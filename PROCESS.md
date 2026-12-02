@@ -250,3 +250,25 @@ acceptance was updated to match.
 - Still open: re-sync on submission day (23 Nov) with `npm run sync`, then commit and push. Vercel then redeploys on its own.
 
 **What I changed and why:** _(to fill in)_
+
+
+## 2026-12-02 17:00 Two people + Hyrox
+
+**Asked (Efe):** make the app work for Efe as well as Can with a toggle, add a Hyrox tab showing how all our
+training (running, football, bouldering, strength) feeds the Hyrox plan, load both plans (Efe CSV, Can text) with the
+shared doubles sessions, cross plan items off when a synced workout matches, sync daily or by hand, and show the daily
+squats + push-ups on the main screen.
+
+**Produced:**
+- `people.ts`; every sync step takes `PERSON=can|efe` with its own `.env` prefix, raw/data folders and output file
+  (`data.json`, `data.efe.json`). `sync/all.ts` runs both; a person whose fetch fails or has no device keeps their file.
+- Workflow writes Efe's secrets when present and commits both files.
+- `engine/hyrox.ts` (+ tests): plan matching, completion, daily check, Hyrox fitness. PROGRESSION_LOGIC §13; params in `params.json`.
+- Hyrox-style device types (HIIT, circuits, erg) now map to Other (endurance) instead of being dropped (§2.2b).
+- Engine runs with no resting HR (new `hrrest_default`), so Efe's page works before his first sync.
+- `hyrox/can.json`, `hyrox/efe.json`: both plans as dated items. Can's taper weekdays were off by one (1 Feb 2027 is a
+  Monday); the dates were kept.
+- `api/state.ts` + `vercel.json`: shared hand ticks on the `state` branch, no redeploys.
+- UI: Can / Efe toggle, Daily button, Hyrox page (week of both plans, built by, daily, together, plan by phase).
+
+**What I changed and why:** _(to fill in)_

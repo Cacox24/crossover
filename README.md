@@ -37,6 +37,21 @@ Garmin + Fitbit APIs ─► sync/ ─► data/*.json ─► engine/ ─► publi
 The live site is a snapshot: "today" is the sync date, and no keys or tokens
 leave my laptop.
 
+## Two people, and Hyrox
+
+The app serves Can and Efe; the toggle in the top bar switches every page. `people.ts` lists both,
+with their data file, `.env` prefix and secrets folder. The Hyrox tab shows both plans (`hyrox/*.json`)
+crossed off by synced activities, how each sport feeds Hyrox fitness, the sessions done together, and the
+daily squats + push-ups (also the Daily button in the top bar).
+
+- **Efe's devices:** Garmin → `EFE_GARMIN_PERSONAL_API_KEY` in `.env` (repo secret of the same name).
+  Fitbit → `PERSON=efe node sync/test-google.mjs` once (Efe added as a test user on the OAuth app), then put
+  `secrets/efe/google_token.json` in the repo secret `EFE_GOOGLE_TOKEN_JSON`. Add his device to `people.ts`.
+- **Ticks** (daily, and plan items done without a device) are shared through `api/state.ts`, which keeps
+  `state.json` on the `state` branch. The Vercel `GH_TOKEN` needs Contents read/write as well as Actions.
+  Without it, ticks stay in the browser.
+- **Sync** runs every morning (GitHub Action) and from the Sync button, for both people.
+
 ## Commands
 
 ```bash

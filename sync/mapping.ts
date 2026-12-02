@@ -13,6 +13,9 @@ const GARMIN: Record<string, Mapped> = {
   hiking: { sport: "other", otherKind: "endurance" },
   basketball: { sport: "other", otherKind: "court" }, paddelball: { sport: "other", otherKind: "court" },
   jump_rope: { sport: "other", otherKind: "court" },
+  // Hyrox-style work (circuits, stations, erg): Other (endurance) load; matched to the Hyrox plan as "hyrox".
+  hiit: { sport: "other", otherKind: "endurance" }, indoor_cardio: { sport: "other", otherKind: "endurance" },
+  hyrox: { sport: "other", otherKind: "endurance" }, indoor_rowing: { sport: "other", otherKind: "endurance" },
 };
 
 const FITBIT: Record<string, Mapped> = {
@@ -24,7 +27,16 @@ const FITBIT: Record<string, Mapped> = {
   BIKING: { sport: "other", otherKind: "endurance" }, ELECTRIC_BIKE: { sport: "other", otherKind: "endurance" },
   HIKING: { sport: "other", otherKind: "endurance" }, SWIMMING: { sport: "other", otherKind: "endurance" },
   RACKET_SPORTS: { sport: "other", otherKind: "court" }, VOLLEYBALL_BEACH: { sport: "other", otherKind: "court" },
+  HIGH_INTENSITY_INTERVAL_TRAINING: { sport: "other", otherKind: "endurance" }, HIIT: { sport: "other", otherKind: "endurance" },
+  INTERVAL_TRAINING: { sport: "other", otherKind: "endurance" }, CIRCUIT_TRAINING: { sport: "other", otherKind: "endurance" },
+  CROSSFIT: { sport: "other", otherKind: "endurance" }, BOOTCAMP: { sport: "other", otherKind: "endurance" },
+  ROWING_MACHINE: { sport: "other", otherKind: "endurance" }, WORKOUT: { sport: "other", otherKind: "endurance" },
 };
+
+/** Source types that count as Hyrox-style work when matching the Hyrox plan. */
+const HYROX_LIKE = new Set(["hiit", "indoor_cardio", "hyrox", "indoor_rowing", "HIGH_INTENSITY_INTERVAL_TRAINING", "HIIT",
+  "INTERVAL_TRAINING", "CIRCUIT_TRAINING", "CROSSFIT", "BOOTCAMP", "ROWING_MACHINE", "WORKOUT"]);
+export const isHyroxLike = (type: string) => HYROX_LIKE.has(type);
 
 export const mapGarmin = (typeKey: string): Mapped | undefined => GARMIN[typeKey];
 export const mapFitbit = (type: string): Mapped | undefined => FITBIT[type];

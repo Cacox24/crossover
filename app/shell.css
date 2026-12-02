@@ -113,8 +113,8 @@
 .src-icon .dev-img { height: 40px; width: 40px; }
 .src-row { grid-template-columns: 52px 1fr auto; }
 
-.main:is(:has(.prog),:has(.nowx)) { max-width: calc(1360px + 2 * var(--gutter)); }
-.topbar:is(:has(~ .main .prog),:has(~ .main .nowx)) .container { max-width: calc(1360px + 2 * var(--gutter)); }
+.main:is(:has(.prog),:has(.nowx),:has(.hx)) { max-width: calc(1360px + 2 * var(--gutter)); }
+.topbar:is(:has(~ .main .prog),:has(~ .main .nowx),:has(~ .main .hx)) .container { max-width: calc(1360px + 2 * var(--gutter)); }
 
 /* Sync */
 .src-sync { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 6px; padding: 12px 12px 4px; border-top: 1px solid var(--grey-4); }
@@ -128,3 +128,36 @@
 .sources-btn.is-syncing .dev-img { animation: sync-pulse 1600ms var(--ease-inout) infinite alternate; }
 @keyframes sync-pulse { to { opacity: .45; } }
 html.dark-page .src-sync { border-top-color: var(--grey-4); }
+
+/* Person toggle (Can / Efe) and the daily squats + push-ups pill */
+.who-toggle { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--wash); }
+.who-toggle button { height: 30px; padding: 0 12px; border: none; border-radius: 999px; background: none; color: var(--grey-2); cursor: pointer; font-size: 13px; transition: background var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out); }
+.who-toggle button:hover { color: var(--black); }
+.who-toggle button.is-on { background: var(--white); color: var(--black); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.daily-pill { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px 0 10px; border-radius: 999px; border: 1px solid var(--grey-4); background: none; cursor: pointer; color: var(--grey-1); font-size: 13px; transition: border-color var(--t-fast) var(--ease-out), background var(--t-fast) var(--ease-out), color var(--t-fast); }
+.daily-pill:hover { border-color: var(--grey-3); color: var(--black); }
+.daily-mark { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--grey-3); display: inline-flex; align-items: center; justify-content: center; }
+.daily-pill.is-done { color: var(--black); border-color: var(--black); }
+.daily-pill.is-done .daily-mark { background: var(--black); border-color: var(--black); color: var(--white); }
+html.dark-page .who-toggle { background: rgba(255,255,255,.08); }
+html.dark-page .who-toggle button { color: rgba(255,255,255,.55); }
+html.dark-page .who-toggle button:hover { color: #fff; }
+html.dark-page .who-toggle button.is-on { background: #fff; color: #000; }
+html.dark-page .daily-pill { border-color: rgba(255,255,255,.18); color: rgba(255,255,255,.75); }
+html.dark-page .daily-pill:hover { border-color: rgba(255,255,255,.4); color: #fff; }
+html.dark-page .daily-mark { border-color: rgba(255,255,255,.4); }
+html.dark-page .daily-pill.is-done { border-color: #fff; color: #fff; }
+html.dark-page .daily-pill.is-done .daily-mark { background: #fff; border-color: #fff; color: #000; }
+@media (max-width: 720px) { .daily-text { display: none; } .daily-pill { padding: 0 9px; } .who-toggle button { padding: 0 9px; } }
+
+.nodata { display: flex; flex-direction: column; gap: 16px; padding-top: 12vh; }
+.nodata-link { color: inherit; width: fit-content; border-bottom: 1px solid currentColor; text-decoration: none; }
+@media (max-width: 720px) {
+  .topbar { height: auto; }
+  .topbar-inner { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "mark right" "nav nav"; row-gap: 6px; padding-top: 10px; padding-bottom: 8px; }
+  .wordmark { display: block; grid-area: mark; font-size: 18px; }
+  .topbar-right { grid-area: right; gap: 6px; }
+  .nav { grid-area: nav; justify-self: stretch; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav-link { white-space: nowrap; }
+}
